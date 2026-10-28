@@ -10,8 +10,8 @@ Everything runs in one container: web UI, scans and encoding (HandBrakeCLI 1.9 f
 ## 1. Get the code and configure the paths
 
 ```bash
-git clone https://github.com/madotha/handlebreaks.git plex-encoding-automation
-cd plex-encoding-automation
+git clone https://github.com/madotha/handlebreaks.git
+cd handlebreaks
 cp .env.example .env
 open -e .env
 ```
@@ -61,7 +61,7 @@ docker compose exec encoding python3 encoding.py scan
 docker compose exec encoding python3 encoding.py queue 1,3,5-8
 ```
 
-The worker in the container checks the queue every 30 seconds and starts encoding. Progress appears on the **Status** page.
+The container is named `handlebreaks` (`CONTAINER_NAME` in `.env` changes that, e.g. to run a second instance). The worker in the container checks the queue every 30 seconds and starts encoding. Progress appears on the **Status** page.
 
 ## 5. Allow replacing (optional)
 
@@ -70,6 +70,7 @@ The library is mounted read-only. To let **Replace…** put encodes into the lib
 ## Useful Docker commands
 
 ```bash
+docker ps                                            # the container is named handlebreaks
 docker compose logs -f                               # container output
 docker compose exec encoding zsh status.sh           # live progress in the terminal
 docker compose exec encoding cat /data/logs/encode.log   # worker log

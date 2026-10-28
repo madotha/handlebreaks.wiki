@@ -1,4 +1,4 @@
-**[Home](Home)**
+**[Handlebreaks](Home)**
 
 **Setup**
 - [Choose a setup](Choose-a-Setup)

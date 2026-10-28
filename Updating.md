@@ -14,12 +14,33 @@ The worker picks up the new `encode.sh` with its next run. If a release changed 
 ## Docker (Setups B and C)
 
 ```bash
-cd plex-encoding-automation
+cd handlebreaks                    # the folder you cloned into
 git pull
 docker compose up -d --build       # Setup C: docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d --build
 ```
 
 In Setup C, also update the native installation as above, since the Mac's worker runs from it.
+
+## Updating to version 3.7
+
+The Docker image and container are now named `handlebreaks` (before: `plex-encoding-automation` and `<folder>-encoding-1`). `docker compose` commands stay the same; only scripts that call `docker exec` with the old container name need the new one. After `docker compose up -d --build`, the old image can be removed with `docker image rm plex-encoding-automation`. The folder you cloned into can keep its name: Docker names its volumes after it, so renaming the folder means moving the volumes too (see below).
+
+### Renaming the install folder (optional)
+
+New installs clone into `handlebreaks`. To rename an older `plex-encoding-automation` folder, move the Docker volumes with it, or the container starts with empty ones:
+
+```bash
+docker compose down                                   # Setup C: with both -f files
+cd .. && mv plex-encoding-automation handlebreaks && cd handlebreaks
+for v in data db notes; do                            # db only exists in Setup C
+  docker volume inspect plex-encoding-automation_$v >/dev/null 2>&1 || continue
+  docker volume create handlebreaks_$v
+  docker run --rm -v plex-encoding-automation_$v:/from -v handlebreaks_$v:/to alpine cp -a /from/. /to/
+done
+docker compose up -d --build
+```
+
+If this folder is also your native install (Setup C with `HOST_APP_DIR` pointing here), update `HOST_APP_DIR` in `.env` and reinstall the launchd agents with the new path ([Setup A, step 7](Setup-A-Native-macOS#7-start-the-background-services), after `launchctl bootout gui/$(id -u)/local.plex-encoding`). Stop the queue first (**Stop all** on the Status page, right after a file finished) and **Resume** afterwards. Keep the old volumes until everything works, then remove them with `docker volume rm`.
 
 ## Updating from version 2.x
 

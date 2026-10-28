@@ -1,4 +1,4 @@
-Everything the tool creates lives in the data folder: the program folder, `$ENCODING_DATA_DIR` if set, or `/data` in Docker (a Docker volume; in [Setup C](Setup-C-Docker-and-Native-Encoding) the native install folder, with the database in its own volume).
+Everything Handlebreaks creates lives in the data folder: the program folder, `$ENCODING_DATA_DIR` if set, or `/data` in Docker (a Docker volume; in [Setup C](Setup-C-Docker-and-Native-Encoding) the native install folder, with the database in its own volume).
 
 | Path | Content |
 |---|---|

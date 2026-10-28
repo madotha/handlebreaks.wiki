@@ -1,8 +1,8 @@
-Plex Encoding Automation converts movies and TV episodes in a Plex library from H.264 (and other older codecs) to H.265/HEVC with HandBrakeCLI, semi-automatically: you decide which files get encoded; the tool finds candidates, queues them, encodes them in the background, and only replaces an original when you say so (keeping it as a backup by default).
+**Handlebreaks** is a Plex encoding automation: it converts movies and TV episodes in a Plex library from H.264 (and other older codecs) to H.265/HEVC with HandBrakeCLI, semi-automatically: you decide which files get encoded; the tool finds candidates, queues them, encodes them in the background, and only replaces an original when you say so (keeping it as a backup by default).
 
 ![Files page: the library as a folder tree with the optimized share per folder, codec, resolution, bitrate and status per file, and files selected for queueing](https://raw.githubusercontent.com/madotha/handlebreaks/main/docs/screenshot-files.png)
 
-This wiki is the detailed documentation. The [README](https://github.com/madotha/handlebreaks#readme) has the quick start and the overview. The wiki always describes the **latest release**; see the [changelog](https://github.com/madotha/handlebreaks/blob/main/CHANGELOG.md) for what changed in which version.
+This wiki is the detailed documentation of Handlebreaks. The [README](https://github.com/madotha/handlebreaks#readme) has the quick start and the overview. The wiki always describes the **latest release**; see the [changelog](https://github.com/madotha/handlebreaks/blob/main/CHANGELOG.md) for what changed in which version.
 
 ## How it works
 
