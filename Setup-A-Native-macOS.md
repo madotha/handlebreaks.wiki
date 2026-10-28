@@ -78,7 +78,7 @@ The `sed` command fills the plist templates with your install folder.
 
 ## 8. Allow access
 
-The first time launchd starts the scripts, macOS may ask whether `zsh`, `HandBrakeCLI` or `python3` may access network volumes or the Downloads folder. Allow it, or grant them access under System Settings → Privacy & Security (Files and Folders, or Full Disk Access). If the worker logs "Library not reachable" even though the share is mounted, missing permissions are the usual cause.
+The first time launchd starts the scripts, macOS may ask whether `zsh`, `HandBrakeCLI` or `python3` may access network volumes or the Downloads folder. Allow it, or grant them access under System Settings → Privacy & Security (Files and Folders, or Full Disk Access). Without it, the worker logs `Library not readable (…): Operation not permitted` and the web UI shows a banner "The worker can't read …". Adding `/bin/zsh` under Full Disk Access is the most reliable fix; macOS may ask again after a system update.
 
 ## Next steps
 

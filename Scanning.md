@@ -15,7 +15,7 @@ New files are marked as new in the list and in the Obsidian note, files whose la
 
 ## Speed and resuming
 
-- The first scan reads every file with ffprobe; for a large library this takes a while (roughly 30–60 minutes for 70,000 files over the network). Later scans only read new or changed files (by size and modification time), so a rescan of an unchanged library mostly costs walking the folders (about 2–3 minutes for 70,000 files over NFS).
+- The first scan reads every file with ffprobe; for a large library this takes a while (roughly 30–60 minutes for 70,000 files over the network). Later scans only read new or changed files (by size and modification time) and files ffprobe couldn't read last time, so a rescan of an unchanged library mostly costs walking the folders (about 2–3 minutes for 70,000 files over NFS).
 - `FFPROBE_WORKERS` sets how many files are read at the same time (default: number of CPUs). Lower it if the NAS gets slow during scans.
 - A scan saves its ffprobe results as it goes. If it is interrupted (restart, unreachable NAS), the next scan resumes with the remaining files.
 - Only one scan runs at a time, whether started in the web UI or in a terminal.

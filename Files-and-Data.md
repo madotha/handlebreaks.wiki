@@ -11,6 +11,7 @@ Everything Handlebreaks creates lives in the data folder: the program folder, `$
 | `logs/fail-*.log` | HandBrake log of a failed encode |
 | `logs/encodes.tsv` | Preset and quality of every finished encode (for the suggested file name) |
 | `logs/current.txt`, `logs/progress.log`, `logs/run.txt` | The file being encoded, HandBrake's progress output, and the batches of the run in progress |
+| `logs/worker-wait.txt` | Why the worker is waiting instead of encoding (share offline or not readable, HandBrakeCLI missing), for the web UI's banner; deleted once it gets going |
 | `logs/launchd.log`, `logs/webui.log` | Output of the launchd agents (Setup A) |
 | `handbrake-worker.json` | What the encoding worker's HandBrakeCLI supports, for the preset editor |
 | `replace/`, `replace/done/` | Replace jobs from the web UI and their results |
