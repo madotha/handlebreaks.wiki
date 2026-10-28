@@ -1,0 +1,81 @@
+The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones: on a phone, the pages are in a tab bar at the bottom, file lists show compact two-line rows (tap a file name for bitrate, duration and date added), and dialogs open from the bottom. Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does.
+
+There is **no login yet**, see [Security](Security).
+
+## Files
+
+All scanned videos as a folder tree with codec, resolution, bitrate, duration, size and status.
+
+- **Browsing:** folders load their content when opened, and only when you click them; every page load starts with all folders collapsed. **Collapse all** closes every open folder. Long lists show 100 subfolders (**Show more folders**) and 200 files (**Show more**) at a time, so the page stays fast with tens of thousands of files.
+- **Colors:** codecs are color coded, green for optimized codecs (H.265, AV1, H.266), orange for all others. Every folder shows how many of its files are already optimized, with a green/orange bar and a percentage badge (green when the whole folder is optimized). Totals and the optimized share are at the top.
+- **Sorting:** with the **Sort by** buttons at the top of the list (they stay visible while scrolling) or the column headers of an opened folder: file name, codec, resolution, bitrate, duration, size, date added, status. Each click cycles ascending, descending, off (default order by name). Folders follow the sort for size (folder size) and status (optimized share), otherwise they stay sorted by name; files without a value (not probed) come last.
+- **Filters:** text search, status, date added (last 24 hours, 7 days, 30 days, or a custom range picked with date pickers; "added" is when a scan first found the file, for older files their file date), and a codec filter that combines any of the codecs found with the groups "All optimized codecs" and "All other codecs". With a filter active, the folders show how many of their files match.
+- **Selecting and queueing:** tick files or whole folders (they don't need to be opened). To select several files at once, click the first, then Shift+click the last, or press on a checkbox and drag over the rows (this works for every list with checkboxes, also on the Status page). Then click **Queue for encoding**, optionally with another **Preset**; a folder queues all its files that match the active filters.
+- **Rescanning:** the round-arrow button next to every file and folder scans just that file or folder again (re-reading it with ffprobe), e.g. to check a file after replacing it.
+- **Markers:** the file being encoded shows the status **Encoding**, and an offered file whose last encode failed carries a red **Failed** marker until it is encoded successfully.
+- **Replacing:** files awaiting review have a **Replace…** button (the arrows icon); ticked files can be replaced together with **Replace selected…**. See [Replacing originals](Replacing-Originals).
+
+## Status
+
+The current encode with progress, fps and time left, and four tabs with live counts. Progress and counts update live every 3 seconds without reloading; the lists show 100 entries at a time and reload when the next file starts or on **Refresh**, so they stay fast with thousands of entries. Every row in every tab can be ticked, and lists sort by clicking a column header (on phones with the **Sort by** buttons): ascending → descending → off, remembered across pages and reloads. The page also shows whether a scan is running and when the next [automatic scan](Scanning#automatic-rescan) is due.
+
+**Stopping:** while a file encodes, **Stop, continue with next** ends it and goes on with the queue, and **Stop all** ends it and pauses the queue until **Resume**. Both delete the partly encoded file; the file is offered again.
+
+### Queue
+
+Encoding, waiting and removed entries with their preset.
+
+- **Reorder** waiting entries: drag the handle of a row, use the up/down arrows, or **Move to top** / **Move to bottom** for the ticked rows (not while a column sort is on).
+- **Remove** entries: **Remove selected**, **Remove all waiting**.
+- A divider marks where the **next run** starts. Entries of the run in progress stay where they are; moving one of them puts it and everything after it into a new batch, which a new worker run starts when the current run is finished (the old places show "Removed" and are skipped). Presets chosen when queueing are kept.
+
+### Awaiting review
+
+Finished encodes that wait for **Replace…**, also from earlier runs, with the encode's size (hover it for the original's size and the difference). **Replace…** per entry, **Replace selected…** and **Replace all finished…**; see [Replacing originals](Replacing-Originals).
+
+### History
+
+Every encode result (done, failed, stopped, missing, already exists) and every finished replace, newest first, filterable by result.
+
+- Failed or stopped files get **Queue again** (per row or for the selection; the file is queued with the preset it had).
+- **Dismiss selected**, **Dismiss all shown** and **Dismiss** entries older than 1, 7 or 30 days only hide entries on this page. Nothing is deleted, a new result of the same file shows again, and a failed file keeps its Failed marker on the Files page until it is encoded successfully.
+- Entries older than `HISTORY_KEEP_DAYS` (30 by default) are hidden automatically.
+- **Delete history data…** forgets all results, dismissals and replace results and deletes finished batch files and logs of failed encodes (encoded files are not touched).
+
+### Kept originals
+
+The originals that **Replace…** kept in `.replaced/`, with size, date and the space the encode saved. Delete selected ones or all older than N days, permanently. A warning marks an original whose replacing file is no longer in the library. With `KEEP_ORIGINALS_DAYS` they are deleted automatically.
+
+## Stats
+
+Key figures (optimized share, size still to optimize, median bitrates) and charts of the distribution by codec (count and storage), bitrate, file size, resolution, library folder and status. Every chart has a table view, and hovering a bar shows its values.
+
+## Presets
+
+Create, edit, import, export and delete HandBrake presets. See [Presets](Presets).
+
+## Settings
+
+The values from `config.env`, in separate sections: Library, Encoding, Obsidian, Display, Notifications, Status, Scans, Replace, Plex, Worker. Each folder shows whether it exists, and changes apply immediately. Each key is described in [Configuration](Configuration). Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell.
+
+Under **Library**, each [share](Shares) is a card with its folder, name and preset, an **Initial scan** or **Full rescan** button and a delete button.
+
+## Notifications
+
+Notifications pop up in the bottom right corner of any open page (above the tab bar on phones) when something happens in the background:
+
+| Notification | When |
+|---|---|
+| Encode finished / failed | An encode of the worker finished or failed. Several at once are combined ("5 encodes finished"). |
+| Run finished / interrupted | A worker run of two or more files finished (with a summary like "12 encoded, 1 failed"), or was interrupted because a share or the output folder went offline (with how many files went back into the queue). |
+| Replaced / Replace failed | A replace job was done or failed. A bulk replace becomes one notification ("8 files replaced"). |
+| Scan finished / New files found / Scan failed | A manual scan finished, any scan found new files to encode (the link opens the Files page filtered to the last 24 hours), or a scan failed. Automatic scans that found nothing new stay quiet. |
+| Not reachable / Reachable again | A share or the output folder went offline or came back. |
+| Old originals deleted | Kept originals were deleted automatically (`KEEP_ORIGINALS_DAYS`). |
+
+- Each notification links to where it happened (the arrow icon) and can be closed right away (×).
+- Otherwise it hides after `NOTIFY_SECONDS` (8 by default), with a bar at its bottom running down until then. Hovering the notifications holds them. Errors stay until you close them (`NOTIFY_ERRORS_STAY`).
+- Notifications on screen stay when you switch pages or reload (in the same tab), with the time they had left.
+- Pages opened later show what happened in the last 24 hours since a page of the web UI was last open in that browser. With several tabs open, each notification appears in only one of them.
+- Your own actions (queueing, removing, deleting) aren't notified, since the page confirms them right away.
+- **Settings → Notifications** chooses which kinds to show (`NOTIFY_EVENTS`).

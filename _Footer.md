@@ -1,0 +1,1 @@
+This wiki describes the latest release of [handlebreaks](https://github.com/madotha/handlebreaks). For what changed in each version, see the [changelog](https://github.com/madotha/handlebreaks/blob/main/CHANGELOG.md).
