@@ -14,7 +14,7 @@ Everything Handlebreaks creates lives in the data folder: the program folder, `$
 | `logs/worker-wait.txt` | Why the worker is waiting instead of encoding (share offline or not readable, HandBrakeCLI missing), for the web UI's banner; deleted once it gets going |
 | `logs/launchd.log`, `logs/webui.log` | Output of the launchd agents (Setup A) |
 | `handbrake-worker.json` | What the encoding worker's HandBrakeCLI supports, for the preset editor |
-| `replace/`, `replace/done/` | Replace jobs from the web UI and their results |
+| `replace/`, `replace-done/` | Replace jobs from the web UI and their results (`replace/` stays empty when there's nothing to do; up to version 3.8 the results were in `replace/done/`) |
 | `cancelled.txt` | Entries removed from the run in progress (skipped by the worker, deleted when the run ends) |
 | `stop.txt`, `paused` | A stop request for the running encode, and the pause after **Stop all** (deleted by **Resume**) |
 | `.handbrake-cache.json` | HandBrakeCLI's encoders and built-in presets, read again when HandBrakeCLI changes |

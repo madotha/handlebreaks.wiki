@@ -63,7 +63,7 @@ python3 -m venv .venv
 chmod +x encode.sh status.sh
 mkdir -p logs
 
-# Encoding worker: starts as soon as a batch appears in queue/
+# Encoding worker: starts as soon as a batch appears in queue/, at login, and after a crash
 sed "s|/Users/YOUR_USER/scripts/encoding|$PWD|g" local.plex-encoding.plist \
   > ~/Library/LaunchAgents/local.plex-encoding.plist
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.plex-encoding.plist

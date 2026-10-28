@@ -21,6 +21,20 @@ docker compose up -d --build       # Setup C: docker compose -f docker-compose.y
 
 In Setup C, also update the native installation as above, since the Mac's worker runs from it.
 
+## Updating to version 3.9
+
+Only Setup A and C (the Mac's worker): install the worker's plist again, so launchd also starts the worker at login and when a batch was left in `processing/` (after a crash or restart). Until then, everything keeps working as before. Do it while nothing is encoding (or use **Stop all** first and **Resume** afterwards), because removing the agent stops a running encode:
+
+```bash
+cd ~/scripts/encoding                                  # your install folder
+launchctl bootout gui/$(id -u)/local.plex-encoding
+sed "s|/Users/YOUR_USER/scripts/encoding|$PWD|g" local.plex-encoding.plist \
+  > ~/Library/LaunchAgents/local.plex-encoding.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.plex-encoding.plist
+```
+
+The results of replace jobs move from `replace/done/` to `replace-done/` on their own at the first start. In Setup C, update the native installation and rebuild the container together, so both use the new folder.
+
 ## Updating to version 3.7
 
 The Docker image and container are now named `handlebreaks` (before: `plex-encoding-automation` and `<folder>-encoding-1`). `docker compose` commands stay the same; only scripts that call `docker exec` with the old container name need the new one. After `docker compose up -d --build`, the old image can be removed with `docker image rm plex-encoding-automation`. The folder you cloned into can keep its name: Docker names its volumes after it, so renaming the folder means moving the volumes too (see below).
