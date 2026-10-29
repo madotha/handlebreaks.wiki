@@ -17,7 +17,7 @@ All scanned videos as a folder tree with codec, resolution, bitrate, duration, s
 
 ## Status
 
-The current encode with progress, fps and time left, and four tabs with live counts. Progress and counts update live every 3 seconds without reloading; the lists show 100 entries at a time and reload when the next file starts, when a replace moves on (e.g. Plex confirmed it) or on **Refresh**, so they stay fast with thousands of entries. Every row in every tab can be ticked (on phones, **Select all shown** above the list ticks them all), and lists sort by clicking a column header (on phones with the **Sort by** buttons): ascending → descending → off, remembered across pages and reloads. The page also shows whether a scan is running and when the next [automatic scan](Scanning#automatic-rescan) is due, and at the top the [progress of ongoing replaces](Replacing-Originals#progress).
+The current encode with progress, fps and time left, and four tabs with live counts. Progress and counts update live every 3 seconds without reloading; the lists show 100 entries at a time and reload when the next file starts, when the open tab's count changes (e.g. an encode finished), when a replace moves on (e.g. Plex confirmed it) or on **Refresh**, so they stay fast with thousands of entries. Every row in every tab can be ticked (on phones, **Select all shown** above the list ticks them all), and lists sort by clicking a column header (on phones with the **Sort by** buttons): ascending → descending → off, remembered across pages and reloads. The page also shows whether a scan is running and when the next [automatic scan](Scanning#automatic-rescan) is due, and at the top the [progress of ongoing replaces](Replacing-Originals#progress).
 
 **Stopping:** while a file encodes, **Stop, continue with next** ends it and goes on with the queue, and **Stop all** ends it and pauses the queue until **Resume**. Both delete the partly encoded file; the file is offered again.
 
@@ -80,6 +80,7 @@ Notifications pop up in the bottom right corner of any open page (above the tab 
 
 - Each notification links to where it happened (the arrow icon) and can be closed right away (×).
 - Otherwise it hides after `NOTIFY_SECONDS` (8 by default), with a bar at its bottom running down until then. Hovering the notifications holds them. Errors stay until you close them (`NOTIFY_ERRORS_STAY`).
+- Up to four show at once (three on phones). More wait behind a **+N more** chip and move up as others go; their time only starts once they show. The chip shows all of them, and then turns into **Close all**.
 - Notifications on screen stay when you switch pages or reload (in the same tab), with the time they had left.
 - Pages opened later show what happened in the last 24 hours since a page of the web UI was last open in that browser. With several tabs open, each notification appears in only one of them.
 - Your own actions (queueing, removing, deleting) aren't notified, since the page confirms them right away.
