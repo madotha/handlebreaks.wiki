@@ -18,6 +18,8 @@ While replaces are ongoing, a one-line bar at the top of the **Status** and **Fi
 
 Kept originals are listed on the **Status** page under **Kept originals**, where you can delete them permanently (selected ones, or all kept longer than 7 to 365 days). With `KEEP_ORIGINALS_DAYS` they are deleted automatically after that many days (checked hourly while the web UI runs), or on demand with `python3 encoding.py purge-originals [days]`.
 
+An original whose replacing file is no longer in the library (renamed, moved or deleted), or whose share can't be reached to check, is never deleted automatically or by "older than". To delete it anyway, tick it and **Also when the replacement is missing**. Originals Plex hasn't confirmed yet are also kept by the automatic cleanup.
+
 ## Who moves the files
 
 The move is done by the worker (`encode.sh`), because the web UI may not be allowed to write to the library (in Docker it's mounted read-only): natively with launchd, or in the container if its library mount is writable (see [Setup B, step 5](Setup-B-Docker#5-allow-replacing-optional)). It also runs while an encode is in progress. It never overwrites another file, retries if the NAS briefly refuses the move, and puts the original back if the move fails. The library folder is never without the file: under a new name the encode is moved in before the original leaves, under the same name it is swapped in with one rename.

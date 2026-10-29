@@ -44,7 +44,7 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | Key | Meaning |
 |---|---|
 | `KEEP_ORIGINALS` | Default of **Keep the original** in the Replace dialogs: `1` (default) moves the original to `<output folder>/.replaced/`, `0` deletes it right after the replace. Each replace can still change it. |
-| `KEEP_ORIGINALS_DAYS` | After how many days the originals that **Replace…** kept in `<output folder>/.replaced/` are deleted permanently (checked hourly while the web UI runs; `python3 encoding.py purge-originals [days]` does it on demand). `0` (default) = never. See Status → Kept originals. |
+| `KEEP_ORIGINALS_DAYS` | After how many days the originals that **Replace…** kept in `<output folder>/.replaced/` are deleted permanently (checked hourly while the web UI runs; `python3 encoding.py purge-originals [days]` does it on demand). `0` (default) = never. Originals whose replacement is missing, can't be checked or isn't confirmed by Plex are kept. See Status → Kept originals. |
 | `RENAME_CODEC_TAGS` | Tag per codec for the name suggested by **Replace…**, as `codec=tag` pairs. Empty = `hevc=x265 av1=AV1 vvc=VVC h264=x264`. |
 | `RENAME_QUALITY` | `1` (default) adds the encode's quality after the release group in the suggested name: `.rf20` for constant quality, `.avg2000` for average bitrate. `0` = off. |
 | `RENAME_GROUP` | Optional: your release group, replacing the original one after the codec tag in the suggested name (e.g. `donm`). Empty = keep it. |

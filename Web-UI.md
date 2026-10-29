@@ -46,7 +46,7 @@ Every encode result (done, failed, stopped, missing, already exists) and every f
 
 ### Kept originals
 
-The originals that **Replace…** kept in `.replaced/`, with size, date and the space the encode saved. Delete selected ones or all older than N days, permanently. A warning marks an original whose replacing file is no longer in the library, or that Plex didn't pick up ("Plex not updated"). With `KEEP_ORIGINALS_DAYS` they are deleted automatically, except those whose replacement Plex hasn't confirmed.
+The originals that **Replace…** kept in `.replaced/`, with size, date and the space the encode saved; the line above the list adds up their size and how much replacing them saved (recorded for replaces since version 3.13). Delete selected ones or all older than N days, permanently. A warning marks an original whose replacing file is no longer in the library or can't be checked (share not reachable), or that Plex didn't pick up ("Plex not updated"). Originals whose replacement is missing or can't be checked are not deleted unless you tick them and **Also when the replacement is missing**. With `KEEP_ORIGINALS_DAYS` they are deleted automatically, except those whose replacement Plex hasn't confirmed or that is missing.
 
 ## Stats
 
@@ -71,7 +71,7 @@ Notifications pop up in the bottom right corner of any open page (above the tab 
 | Notification | When |
 |---|---|
 | Encode finished / failed | An encode of the worker finished or failed. Several at once are combined ("5 encodes finished"). |
-| Run finished / interrupted | A worker run of two or more files finished (with a summary like "12 encoded, 1 failed"), or was interrupted because a share or the output folder went offline (with how many files went back into the queue). |
+| Run finished / interrupted | A worker run of two or more files finished (with a summary like "12 encoded, 1 failed"), or was interrupted because a share or the output folder went offline (with how many files went back into the queue). Also comes when the run ended while the web UI wasn't running. |
 | Replaced / Replace failed | A replace job was done or failed. A bulk replace becomes one notification ("8 files replaced"). |
 | Plex not updated | Plex didn't pick up a replaced file (see [Replacing originals → Plex](Replacing-Originals#plex)). Part of the "Replaces" kind in Settings → Notifications. |
 | Scan finished / New files found / Scan failed | A manual scan finished, any scan found new files to encode (the link opens the Files page filtered to the last 24 hours), or a scan failed. Automatic scans that found nothing new stay quiet. |
