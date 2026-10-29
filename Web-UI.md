@@ -17,7 +17,7 @@ All scanned videos as a folder tree with codec, resolution, bitrate, duration, s
 
 ## Status
 
-The current encode with progress, fps and time left, and four tabs with live counts. Progress and counts update live every 3 seconds without reloading; the lists show 100 entries at a time and reload when the next file starts or on **Refresh**, so they stay fast with thousands of entries. Every row in every tab can be ticked, and lists sort by clicking a column header (on phones with the **Sort by** buttons): ascending → descending → off, remembered across pages and reloads. The page also shows whether a scan is running and when the next [automatic scan](Scanning#automatic-rescan) is due, and at the top the [progress of ongoing replaces](Replacing-Originals#progress).
+The current encode with progress, fps and time left, and four tabs with live counts. Progress and counts update live every 3 seconds without reloading; the lists show 100 entries at a time and reload when the next file starts, when a replace moves on (e.g. Plex confirmed it) or on **Refresh**, so they stay fast with thousands of entries. Every row in every tab can be ticked, and lists sort by clicking a column header (on phones with the **Sort by** buttons): ascending → descending → off, remembered across pages and reloads. The page also shows whether a scan is running and when the next [automatic scan](Scanning#automatic-rescan) is due, and at the top the [progress of ongoing replaces](Replacing-Originals#progress).
 
 **Stopping:** while a file encodes, **Stop, continue with next** ends it and goes on with the queue, and **Stop all** ends it and pauses the queue until **Resume**. Both delete the partly encoded file; the file is offered again.
 
