@@ -31,7 +31,7 @@ Encoding, waiting and removed entries with their preset.
 
 ### Awaiting review
 
-Finished encodes that wait for **Replace…**, also from earlier runs, with the encode's size (hover it for the original's size and the difference). **Replace…** per entry, **Replace selected…** and **Replace all finished…**; see [Replacing originals](Replacing-Originals).
+Finished encodes that wait for **Replace…**, also from earlier runs, with the encode's size (hover it for the original's size) and the space replacing the original saves (**Saved**, sortable; "larger" if the encode is bigger than the original). The line above the list sums it up for all entries of the tab: the originals' size, the encodes' size and how much replacing them all would save. **Replace…** per entry, **Replace selected…** and **Replace all finished…**; see [Replacing originals](Replacing-Originals).
 
 ### History
 
