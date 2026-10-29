@@ -50,6 +50,8 @@ The originals that **Replace…** kept in `.replaced/`, with size, date and the 
 
 ## Stats
 
+At the top, a **fun fact** about your library, a different one on every visit: how long it would take to watch everything, how high a stack of DVDs or floppy disks it would fill, how much encoding the rest could free, the biggest file, the oldest title and more. Runtimes over 6 hours and bitrates over 150 Mbit/s are treated as probe glitches and left out.
+
 Key figures (optimized share, size still to optimize, median bitrates) and charts of the distribution by codec (count and storage), bitrate, file size, resolution, library folder and status. Every chart has a table view, and hovering a bar shows its values.
 
 ## Presets
