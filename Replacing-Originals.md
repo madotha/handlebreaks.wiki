@@ -16,11 +16,17 @@ Kept originals are listed on the **Status** page under **Kept originals**, where
 
 ## Who moves the files
 
-The move is done by the worker (`encode.sh`), because the web UI may not be allowed to write to the library (in Docker it's mounted read-only): natively with launchd, or in the container if its library mount is writable (see [Setup B, step 5](Setup-B-Docker#5-allow-replacing-optional)). It also runs while an encode is in progress. It never overwrites another file, retries if the NAS briefly refuses the move, and puts the original back if the move fails.
+The move is done by the worker (`encode.sh`), because the web UI may not be allowed to write to the library (in Docker it's mounted read-only): natively with launchd, or in the container if its library mount is writable (see [Setup B, step 5](Setup-B-Docker#5-allow-replacing-optional)). It also runs while an encode is in progress. It never overwrites another file, retries if the NAS briefly refuses the move, and puts the original back if the move fails. The library folder is never without the file: under a new name the encode is moved in before the original leaves, under the same name it is swapped in with one rename.
 
 ## Plex
 
-With `PLEX_URL` and `PLEX_TOKEN` set (see below), the worker tells Plex right after the move: for the same file name it has Plex **analyze** that movie or episode (a library scan wouldn't notice a same-name replacement, and Plex would keep showing the old codec); for a new name or extension it has Plex **scan just that folder**. The result appears in the replace message.
+With `PLEX_URL` and `PLEX_TOKEN` set (see below), the web UI brings every replace into Plex, much like Sonarr and Radarr do after an upgrade, plus a check they don't do:
+
+1. **One scan per folder.** Plex scans just the file's folder (a partial scan), once no other replace came for that folder for 15 seconds (at most a minute after the first), so a season replaced file by file still gets one scan. A file replaced under the **same name** is also **analyzed**, because a scan alone may not notice it.
+2. **Check.** About 10 seconds later the web UI asks Plex for the movie or episode: it must list the new file with the right size, and no longer the old one. If not, Plex scans once more after 90 seconds; if it still doesn't, the replace counts as "Plex not updated".
+3. **Result.** Status → History shows **Plex ✓** (updated), **Plex …** (waiting or scanning) or **Plex ✗** next to each replace, and a replace Plex didn't pick up becomes a "Plex not updated" [notification](Web-UI#notifications) with the reason. Kept originals of such a replace are never deleted automatically and are marked under Status → Kept originals.
+
+The movie or episode stays the same item in Plex, so watch history, progress and its "added" date are kept. With "Empty trash automatically after every scan" off in Plex, the old file stays listed as unavailable until you empty the trash, and the check reports "it still lists the old file too".
 
 Without them, do it by hand: **Analyze** the item, or **Scan Library Files** with "Empty trash automatically after every scan" turned off, so the item keeps its watch history. Delete the backups in `.replaced/` once you're happy.
 
@@ -35,4 +41,12 @@ Without them, do it by hand: **Analyze** the item, or **Scan Library Files** wit
    In the mixed setup ([Setup C](Setup-C-Docker-and-Native-Encoding)), list both addresses, the Mac's and the one seen from the container: `PLEX_URL="http://127.0.0.1:32400 http://host.docker.internal:32400"`. The first that answers is used.
 3. **Settings → Plex** shows whether the connection works and which Plex libraries match your shares.
 
-The files must have the same paths for the worker as in your Plex libraries, which is the case when the worker runs on the Plex server's Mac with the same mounts.
+### Plex sees other paths
+
+The check and the scan need the file's path as Plex sees it. When the worker runs on the Plex server's machine with the same mounts, the paths are the same and nothing needs to be set. When Plex runs elsewhere (e.g. on the NAS) and sees the library under other paths, set `PLEX_PATH_MAP` in **Settings → Plex** (or `config.env`): the worker's path, `=`, and Plex's path, several pairs separated by `;`:
+
+```bash
+PLEX_PATH_MAP="/Users/me/nfs-shares/PlexMedia=/volume1/PlexMedia"
+```
+
+The worker's path is the one in your `SHARE_N` settings (for Setup C: the Mac's path, not the container's). Settings → Plex lists the Plex libraries that match your shares once the mapping is right; replaces in folders no library contains are reported as "Plex not updated: the folder isn't in a Plex library".

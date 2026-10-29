@@ -12,6 +12,6 @@
 | Docker: folders show ✗ in the settings | Paths in `.env` and Docker Desktop file sharing |
 | `A scan is already running.` | Wait for the other scan (web UI or terminal) to finish |
 | A preset setting is marked "ignored by the worker" | The encoding HandBrakeCLI is older than the HandBrake that made the preset, see [Presets](Presets#compatibility-with-handbrakecli) |
-| Plex still shows the old codec after a replace | Check **Settings → Plex**; without a connection, analyze the item in Plex by hand, see [Replacing originals](Replacing-Originals#plex) |
+| Plex still shows the old codec after a replace, or **Plex ✗** / "Plex not updated" | Check **Settings → Plex** (connection, matching libraries). "isn't in a Plex library": set `PLEX_PATH_MAP`, see [Plex sees other paths](Replacing-Originals#plex-sees-other-paths). "still lists the old file too": empty the trash in Plex, or turn on "Empty trash automatically after every scan". Otherwise analyze the item in Plex by hand, see [Replacing originals](Replacing-Originals#plex) |
 
 Logs: `logs/encode.log` (worker), `logs/launchd.log` and `logs/webui.log` (native launchd agents), `docker compose logs -f` (Docker). See [Files and data](Files-and-Data).

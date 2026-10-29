@@ -48,7 +48,8 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | `RENAME_CODEC_TAGS` | Tag per codec for the name suggested by **Replace…**, as `codec=tag` pairs. Empty = `hevc=x265 av1=AV1 vvc=VVC h264=x264`. |
 | `RENAME_QUALITY` | `1` (default) adds the encode's quality after the release group in the suggested name: `.rf20` for constant quality, `.avg2000` for average bitrate. `0` = off. |
 | `RENAME_GROUP` | Optional: your release group, replacing the original one after the codec tag in the suggested name (e.g. `donm`). Empty = keep it. |
-| `PLEX_URL`, `PLEX_TOKEN` | Optional: Plex server address(es) and token, so Plex is refreshed after **Replace…**. See [Connecting Plex](Replacing-Originals#connecting-plex). The token is never shown in the web UI. |
+| `PLEX_URL`, `PLEX_TOKEN` | Optional: Plex server address(es) and token, so Plex is refreshed and checked after **Replace…**. See [Connecting Plex](Replacing-Originals#connecting-plex). The token is never shown in the web UI. |
+| `PLEX_PATH_MAP` | Optional: `worker path=Plex path` pairs separated by `;`, if Plex sees the library under other paths (e.g. Plex on the NAS). See [Plex sees other paths](Replacing-Originals#plex-sees-other-paths). |
 
 ## Environment variables
 
