@@ -4,11 +4,15 @@ Finished encodes wait in the output folder for your review. When you're happy wi
 
 1. **Choose the file name.** It's pre-filled with a suggestion: the original name with its codec tag (`h264`, `x264`, `H.264`, `AVC`, `XviD` …) changed to the encode's codec, e.g. `…WEB.h264-NTB.mkv` → `…WEB.x265-NTB.mkv`. Names without a codec tag get it before the release group (`…WEBRip-LAMA` → `…WEBRip.x265-LAMA`); others keep their name. With `RENAME_GROUP` set, the release group is replaced with yours, and the quality of the preset the file was encoded with follows it (`…x265-donm.rf20.mkv`, or `…x265-donm.avg2000.mkv` for an average bitrate preset; `RENAME_QUALITY=0` turns that off). The tag per codec is set with `RENAME_CODEC_TAGS`. The extension follows the encoded container (e.g. `.mp4` → `.mkv`). Edit the name as you like; with the same name Plex analyzes the item again, with a new name it scans the folder.
 2. **Keep or delete the original.** Keeping moves it to `<output folder>/.replaced/` (same folder structure as in the share). The option is on by default; `KEEP_ORIGINALS=0` (Settings → Replace) turns it off by default.
-3. **Move and replace:** the encode is moved into the original's folder under the chosen name, and the original is moved away or deleted. The page shows the result. The replace is a job on the server: it finishes even if you reload or leave the page (the file shows **Replacing…** until then), and the web UI checks the folder afterwards on its own, so the list shows the new file either way.
+3. **Move and replace:** the encode is moved into the original's folder under the chosen name, and the original is moved away or deleted. A [progress bar](#progress) shows how it goes. The replace is a job on the server: it finishes even if you reload or leave the page (the file shows **Replacing…** until then), and the web UI checks the folder afterwards on its own, so the list shows the new file either way.
 
 ## Replacing several files
 
 Tick files (or whole folders) on the **Files** page and click **Replace selected…**, or tick entries in **Awaiting review** on the **Status** page and click **Replace selected…**, or click **Replace all finished…** there. The list shows every file with a finished encode and its suggested name, which you can edit per file. Plex is then refreshed once per folder.
+
+## Progress
+
+While replaces are ongoing, a one-line bar at the top of the **Status** and **Files** pages shows all of them together, also ones started on another page or in another tab: "Replacing 4 of 8", a bar in parts (green = done, light green = moved and being checked in Plex, red = failed, gray = waiting for the worker), the Plex count (✓ updated, … checking, ✗ not updated) and, if some haven't been picked up yet, how many wait for the worker. **Details** opens a short list of the files with the state of each. Replaces started while the bar is shown join it. When all are done it shows a summary for a few seconds and disappears. It stays across reloads, since the server keeps track of the replaces.
 
 ## Kept originals
 
