@@ -67,6 +67,10 @@ The container is named `handlebreaks` (`CONTAINER_NAME` in `.env` changes that, 
 
 The library is mounted read-only. To let **Replace…** put encodes into the library in place of the originals, remove `:ro` from the `/media` line in `docker-compose.yml` (or set it in a `docker-compose.override.yml`) and restart. Otherwise, move the finished files yourself. See [Replacing originals](Replacing-Originals).
 
+## Hardening
+
+The container runs as a normal user (UID 1000) with a read-only system: only its volumes and `/tmp` are writable, all Linux capabilities are dropped and it can't gain new privileges (`read_only`, `cap_drop`, `no-new-privileges` in `docker-compose.yml`). Stopping or updating the container puts an encode in progress back into the queue first, see [Restarts and offline shares](Restarts-and-Offline-Shares).
+
 ## Useful Docker commands
 
 ```bash
