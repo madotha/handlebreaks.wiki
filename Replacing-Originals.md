@@ -6,13 +6,26 @@ Finished encodes wait in the output folder for your review. When you're happy wi
 2. **Keep or delete the original.** Keeping moves it to `<output folder>/.replaced/` (same folder structure as in the share). The option is on by default; `KEEP_ORIGINALS=0` (Settings → Replace) turns it off by default.
 3. **Move and replace:** the encode is moved into the original's folder under the chosen name, and the original is moved away or deleted. A [progress bar](#progress) shows how it goes. The replace is a job on the server: it finishes even if you reload or leave the page (the file shows **Replacing…** until then), and the web UI checks the folder afterwards on its own, so the list shows the new file either way.
 
+## Cancelling a replace
+
+A replace that the worker hasn't started yet can be cancelled: **Cancel** next to the file in the progress bar's **Details**, **Cancel waiting** in the bar for all of them, or **×** next to "Replacing…" in Status → **Awaiting review**. Nothing has been moved at that point, so the original stays in the library and the encode in the output folder, and the file gets its **Replace…** button back. Once the worker has started moving the files (the bar says "moving the files"), the replace can't be cancelled any more and runs to the end (or rolls back if it fails). A kept original is only moved by the worker as part of the replace, so cancelling never touches it either.
+
+## Not happy with an encode?
+
+In Status → **Awaiting review**, the bin icon of an entry, or **Delete selected…** for the ticked entries, deletes the finished encodes from the output folder permanently. The dialog offers:
+
+- **Delete only:** the files are offered again on the Files page.
+- **Delete and encode again:** the files are queued again right away, with the **preset** you pick (or the share's preset). The dialog of a single entry shows which preset the encode was made with; the tab's **Preset** column shows it for every entry.
+
+The original in the library is never touched. Files with a replace in progress or already in the queue are left out (cancel the replace first).
+
 ## Replacing several files
 
 Tick files (or whole folders) on the **Files** page and click **Replace selected…**, or tick entries in **Awaiting review** on the **Status** page and click **Replace selected…**, or click **Replace all finished…** there. The list shows every file with a finished encode and its suggested name, which you can edit per file. Plex is then refreshed once per folder.
 
 ## Progress
 
-While replaces are ongoing, a one-line bar at the top of the **Status** and **Files** pages shows all of them together, also ones started on another page or in another tab: "Replacing 4 of 8", a bar in parts (green = done, light green = moved and being checked in Plex, red = failed, gray = waiting for the worker), the Plex count (✓ updated, … checking, ✗ not updated) and, if some haven't been picked up yet, how many wait for the worker. **Details** opens a short list of the files with the state of each. Replaces started while the bar is shown join it. When all are done it shows a summary for a few seconds and disappears. It stays across reloads, since the server keeps track of the replaces.
+While replaces are ongoing, a one-line bar at the top of the **Status** and **Files** pages shows all of them together, also ones started on another page or in another tab: "Replacing 4 of 8", a bar in parts (green = done, light green = moved and being checked in Plex, red = failed, gray = waiting for the worker or moving), the Plex count (✓ updated, … checking, ✗ not updated) and, if some haven't been picked up yet, how many wait for the worker and how many were cancelled. **Details** opens a short list of the files with the state of each (waiting for the worker, moving the files, done, cancelled …); waiting ones can be [cancelled](#cancelling-a-replace) there, all at once with **Cancel waiting**. Replaces started while the bar is shown join it. When all are done it shows a summary for a few seconds and disappears. It stays across reloads, since the server keeps track of the replaces.
 
 ## Kept originals
 

@@ -31,7 +31,7 @@ Encoding, waiting and removed entries with their preset.
 
 ### Awaiting review
 
-Finished encodes that wait for **Replace…**, also from earlier runs, with the encode's size (hover it for the original's size) and the space replacing the original saves (**Saved**, sortable; "larger" if the encode is bigger than the original). The line above the list sums it up for all entries of the tab: the originals' size, the encodes' size and how much replacing them all would save. **Replace…** per entry, **Replace selected…** and **Replace all finished…**; see [Replacing originals](Replacing-Originals).
+Finished encodes that wait for **Replace…**, also from earlier runs, with the encode's size (hover it for the original's size) and the space replacing the original saves (**Saved**, sortable; "larger" if the encode is bigger than the original). The line above the list sums it up for all entries of the tab: the originals' size, the encodes' size and how much replacing them all would save. The **Preset** column shows which preset each encode was made with. **Replace…** per entry, **Replace selected…** and **Replace all finished…**; see [Replacing originals](Replacing-Originals). A replace waiting for the worker shows "Replacing…" with an **×** to [cancel it](Replacing-Originals#cancelling-a-replace). An encode you don't like can be deleted (bin icon, or **Delete selected…**), optionally queueing the file again with another preset; see [Not happy with an encode?](Replacing-Originals#not-happy-with-an-encode)
 
 ### History
 
