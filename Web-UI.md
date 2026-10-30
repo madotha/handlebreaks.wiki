@@ -31,11 +31,11 @@ Encoding, waiting and removed entries with their preset.
 
 ### Awaiting review
 
-Finished encodes that wait for **Replace…**, also from earlier runs, with the encode's size (hover it for the original's size) and the space replacing the original saves (**Saved**, sortable; "larger" if the encode is bigger than the original). The line above the list sums it up for all entries of the tab: the originals' size, the encodes' size and how much replacing them all would save. The **Preset** column shows which preset each encode was made with. **Replace…** per entry, **Replace selected…** and **Replace all finished…**; see [Replacing originals](Replacing-Originals). A replace waiting for the worker shows "Replacing…" with an **×** to [cancel it](Replacing-Originals#cancelling-a-replace). An encode you don't like can be deleted (bin icon, or **Delete selected…**), optionally queueing the file again with another preset; see [Not happy with an encode?](Replacing-Originals#not-happy-with-an-encode)
+Finished encodes that wait for **Replace…**, also from earlier runs, with the encode's size (hover it for the original's size) and the space replacing the original saves (**Saved**, sortable; "larger" if the encode is bigger than the original). The line above the list sums it up for all entries of the tab: the originals' size, the encodes' size and how much replacing them all would save. The **Preset** column shows which preset each encode was made with, and **Bitrate** the original's bitrate followed by the encode's (estimated from its size), to help pick another preset for files you want to encode again. **Replace…** per entry, **Replace selected…** and **Replace all finished…**; see [Replacing originals](Replacing-Originals). A replace waiting for the worker shows "Replacing…" with an **×** to [cancel it](Replacing-Originals#cancelling-a-replace). An encode you don't like can be deleted (bin icon, or **Delete selected…**), optionally queueing the file again with another preset; see [Not happy with an encode?](Replacing-Originals#not-happy-with-an-encode)
 
 ### History
 
-Every encode result (done, failed, stopped, missing, already exists) and every finished replace, newest first, filterable by result.
+Every encode result (done, failed, stopped, missing, already exists) and every finished replace, newest first, filterable by result. **Bitrate** shows the original's bitrate from the last scan (for a replace: the bitrate of the file that replaced it), followed by the encode's while it is still in the output folder.
 
 - With Plex connected, each replace shows whether Plex picked up the new file: **Plex ✓**, **Plex …** (still scanning) or **Plex ✗** (see [Replacing originals → Plex](Replacing-Originals#plex)).
 
