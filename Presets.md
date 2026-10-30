@@ -20,10 +20,10 @@ HandBrake presets are managed on the web UI's **Presets** page.
 The editor shows which HandBrakeCLI encodes (version and platform) and notes what won't work with it: settings it doesn't know (e.g. from a newer HandBrake app, marked "ignored by the worker"), values it doesn't offer, and options tied to a platform or hardware ("macOS only" for VideoToolbox and Apple AAC, "Windows only" for Media Foundation, "needs an NVIDIA GPU" …).
 
 - The choices in the editor and the list of built-in presets come from the HandBrakeCLI that encodes, so they always match its version: newer HandBrake versions bring their new encoders and presets along automatically.
-- In the mixed setup ([Setup C](Setup-C-Docker-and-Native-Encoding)), the Mac's worker publishes what its HandBrakeCLI supports when it starts (`handbrake-worker.json`), and the editor uses that instead of the container's older HandBrakeCLI.
+- In the mixed setup ([Setup C](Setup-C-Docker-and-Native-Encoding)), the Mac's worker publishes what its HandBrakeCLI supports when it starts (`handbrake-worker.json`), and the editor uses that instead of the container's HandBrakeCLI.
 - Without HandBrakeCLI (e.g. a web UI on a machine that doesn't encode), the editor offers a generic list and can't check presets.
 - `python3 encoding.py preset-check` prints the same as a report for all presets (`--worker` checks against the published worker file).
-- The Docker image's HandBrakeCLI 1.9 maps Apple's AAC encoder (`ca_aac`) to `av_aac` on its own.
+- The Docker image's HandBrakeCLI (1.11, Linux) maps Apple's AAC encoder (`ca_aac`) to `av_aac` on its own.
 
 ## Which preset a file gets
 

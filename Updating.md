@@ -14,12 +14,27 @@ The worker picks up the new `encode.sh` with its next run. If a release changed 
 ## Docker (Setups B and C)
 
 ```bash
-cd handlebreaks                    # the folder you cloned into
-git pull
-docker compose up -d --build       # Setup C: docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d --build
+cd handlebreaks                    # the folder with docker-compose.yml and .env
+docker compose pull
+docker compose up -d
 ```
 
-In Setup C, also update the native installation as above, since the Mac's worker runs from it.
+Setup C: first update the native installation as above (`git pull`, since the Mac's worker runs from it and the compose files live there), then the same two commands with `-f docker-compose.yml -f docker-compose.hybrid.yml`. If you build the image yourself (`docker-compose.build.yml`), `git pull` and `up -d --build` with that file instead.
+
+Releases are published as images for every version. `HANDLEBREAKS_TAG` in `.env` chooses which one: `3` (the default) follows every 3.x release, so a new major version, which may need manual steps, never arrives with `pull` alone.
+
+## Updating to version 3.21
+
+Docker installs now use the prebuilt image `ghcr.io/madotha/handlebreaks` instead of building it themselves. In the folder you cloned into (Setup B), or the native install folder (Setup C):
+
+```bash
+git pull                                              # brings the new docker-compose.yml
+docker compose pull                                   # Setup C: with -f docker-compose.yml -f docker-compose.hybrid.yml
+docker compose up -d                                  # the same
+docker image rm handlebreaks                          # optional: the image built by older versions
+```
+
+Your data stays: the volumes keep their names as long as you run the commands in the same folder. From now on, updating is `docker compose pull` and `docker compose up -d`; `git pull` is only needed for Setup C's native side or when you build the image yourself. If you changed `docker-compose.yml` itself, move your changes into a `docker-compose.override.yml` first, so `git pull` doesn't conflict.
 
 ## Updating to version 3.9
 

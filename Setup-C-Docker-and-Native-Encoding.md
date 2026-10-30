@@ -2,10 +2,10 @@ The container runs the web UI and the scans, and the Mac keeps encoding natively
 
 1. Do [Setup A](Setup-A-Native-macOS) steps 1 to 4 and step 7, but install only the encoding worker (`local.plex-encoding.plist`), not the web UI agent.
 2. Make sure each folder setting in `config.env` contains the Mac path and the container path, e.g. `SHARE_1="/Volumes/Media/Movies:/media/Movies"`. The template already does this.
-3. Do [Setup B](Setup-B-Docker) step 1 and also set `HOST_APP_DIR` in `.env` to the native install folder (e.g. `/Users/you/scripts/encoding`).
+3. Do [Setup B](Setup-B-Docker) step 1 in the native install folder (it already has `docker-compose.yml` and `.env.example`, so only `cp .env.example .env`) and also set `HOST_APP_DIR` in `.env` to the native install folder (e.g. `/Users/you/scripts/encoding`).
 4. Start with both compose files:
    ```bash
-   docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d --build
+   docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d
    ```
 
 The container and the Mac then share `config.env`, `queue/` and `logs/`. Batches queued in the container are picked up by launchd on the Mac, and the Status page shows the Mac's progress. The container never encodes in this mode (`docker-compose.hybrid.yml` sets `WORKER_ENABLED=0`).
