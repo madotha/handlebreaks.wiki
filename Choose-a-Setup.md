@@ -1,11 +1,11 @@
 | | A: native on macOS | B: Docker | C: Docker + native encoding |
 |---|---|---|---|
 | Runs on | macOS | macOS (Docker Desktop) | macOS (Docker Desktop) |
-| Encoding | HandBrakeCLI on the Mac, all CPU cores, Apple AAC | HandBrakeCLI 1.11 (Linux, built from HandBrake's official source) in Docker's VM, AAC via `av_aac`, limited to the CPUs Docker Desktop may use | Native, like A |
+| Encoding | HandBrakeCLI on the Mac, all CPU cores, Apple AAC | HandBrakeCLI 1.11 (Linux, built from HandBrake's official source) in Docker's VM, AAC via `av_aac`, limited to the CPUs Docker Desktop may use; on an M1 about a third slower than native ([measurements](Performance)) | Native, like A |
 | Web UI, scan | On the Mac (Python venv) | In the container | In the container |
 | Install effort | Homebrew packages, Python venv, launchd agents | Docker Desktop and two config files | Both A and B |
 
-If you're unsure, use **B** to try it out (the [Quick start](https://github.com/madotha/handlebreaks#quick-start-docker) in the README is a short version of it), or **A** for the fastest encoding. **C** gives you the web UI without installing Python packages on the Mac while keeping native encoding speed. Other operating systems aren't documented yet; Linux with Docker Engine should work like B.
+If you're unsure, use **B** to try it out (the [Quick start](https://github.com/madotha/handlebreaks#quick-start-docker) in the README is a short version of it), or **A** for the fastest encoding (see [Performance](Performance) for how much faster). **C** gives you the web UI without installing Python packages on the Mac while keeping native encoding speed. Other operating systems aren't documented yet; Linux with Docker Engine should work like B.
 
 - [Setup A: native on macOS](Setup-A-Native-macOS)
 - [Setup B: Docker](Setup-B-Docker)

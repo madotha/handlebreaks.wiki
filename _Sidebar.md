@@ -2,6 +2,7 @@
 
 **Setup**
 - [Choose a setup](Choose-a-Setup)
+- [Performance](Performance)
 - [A: native on macOS](Setup-A-Native-macOS)
 - [B: Docker](Setup-B-Docker)
 - [C: Docker + native encoding](Setup-C-Docker-and-Native-Encoding)
