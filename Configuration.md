@@ -34,6 +34,8 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | Key | Meaning |
 |---|---|
 | `DATE_FORMAT` | How the web UI shows dates, always followed by the time (24 h): `YYYY-MM-DD` (default), `DD-MM-YYYY`, `MM-DD-YYYY`, `DD.MM.YYYY`, `DD/MM/YYYY` or `MM/DD/YYYY`. Settings → Display. The date pickers of the Files filter follow the browser's language instead. |
+| `FILES_DEFAULT_FILTERS` | Filters the Files page starts with, as a query string: `codec` (`group:good`, `group:other`, `unknown` or a codec name such as `h264`), `status` (`offer`, `queued`, `waiting`, `h265`, `bad`, `skipped`, `baseline`; may repeat) and `added` (a range from `ADDED_FILTERS`), e.g. `codec=group%3Aother&added=24h`. Empty = all files. Settings → Files page. |
+| `ADDED_FILTERS` | The "Added" choices of the Files page: `label=range` pairs separated by `;`. A range is `<newer>-<older>`, each a number with `h`, `d`, `w`, `m` (months) or `y` (years), either side optional: `24h` = last 24 hours, `3m-1m` = 1 to 3 months ago, `-1y` = older than a year. Missing = last 24 hours, 7 days and 30 days; empty = none (the custom date range is always offered). Settings → Files page. |
 | `NOTIFY_SECONDS` | How long a [notification](Web-UI#notifications) stays before it hides itself, in seconds. `8` (default); `0` = until you close it. Settings → Notifications. |
 | `NOTIFY_ERRORS_STAY` | `1` (default): failed encodes, replaces and scans stay until you close them, whatever `NOTIFY_SECONDS` says. |
 | `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup` (default: all of them); `none` = no notifications. |

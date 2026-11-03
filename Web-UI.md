@@ -9,7 +9,13 @@ All scanned videos as a folder tree with codec, resolution, bitrate, duration, s
 - **Browsing:** folders load their content when opened, and only when you click them; every page load starts with all folders collapsed. **Collapse all** closes every open folder. Long lists show 100 subfolders (**Show more folders**) and 200 files (**Show more**) at a time, so the page stays fast with tens of thousands of files.
 - **Colors:** codecs are color coded, green for optimized codecs (H.265, AV1, H.266), orange for all others. Every folder shows how many of its files are already optimized, with a green/orange bar and a percentage badge (green when the whole folder is optimized). Totals and the optimized share are at the top.
 - **Sorting:** with the **Sort by** buttons at the top of the list (they stay visible while scrolling) or the column headers of an opened folder: file name, codec, resolution, bitrate, duration, size, date added, status. Each click cycles ascending, descending, off (default order by name). Folders follow the sort for size (folder size) and status (optimized share), otherwise they stay sorted by name; files without a value (not probed) come last.
-- **Filters:** text search, status, date added (last 24 hours, 7 days, 30 days, or a custom range picked with date pickers; "added" is when a scan first found the file, for older files their file date), and a codec filter that combines any of the codecs found with the groups "All optimized codecs" and "All other codecs". With a filter active, the folders show how many of their files match.
+- **Filters:** the panel left of the list (on phones, the **Filters** button opens it from the side). Every choice shows how many files it would give with the other filters, and applies with one click (on phones with **Show files**):
+  - **Codec:** "Optimized codecs", "Other codecs", "Not probed", and under **Single codecs** each codec found. Several can be ticked; a file matches any of them.
+  - **Status:** offered, queued, awaiting review, already optimized and the others. Several can be ticked.
+  - **Added:** any time, the date filters set under [Settings → Files page](#settings) (by default the last 24 hours, 7 days and 30 days), or **Custom range…** with two dates. "Added" is when a scan first found the file, for older files their file date.
+  - The search field above the list searches file and folder names (press Enter).
+
+  Active filters show as chips above the list; × removes one, **Clear all** shows every file. With a filter active, the folders show how many of their files match. The ✕ in the panel (or the **Filters** button) hides it to give the list the whole width, and the page remembers that. On screens narrower than 1440 px it starts hidden until you show it, so the table keeps its room. **Default filters** (Settings → Files page) apply whenever the page opens, for example "Other codecs" and "Last 24 hours"; **Reset to default** returns to them.
 - **Selecting and queueing:** tick files or whole folders (they don't need to be opened). To select several files at once, click the first, then Shift+click the last, or press on a checkbox and drag over the rows (this works for every list with checkboxes, also on the Status page). Then click **Queue for encoding**, optionally with another **Preset**; a folder queues all its files that match the active filters.
 - **Rescanning:** the round-arrow button next to every file and folder scans just that file or folder again (re-reading it with ffprobe), e.g. to check a file after replacing it.
 - **Markers:** the file being encoded shows the status **Encoding**, and an offered file whose last encode failed carries a red **Failed** marker until it is encoded successfully.
@@ -62,9 +68,13 @@ Create, edit, import, export and delete HandBrake presets. See [Presets](Presets
 
 ## Settings
 
-The values from `config.env`, in separate sections: Library, Encoding, Obsidian, Display, Notifications, Status, Scans, Replace, Plex, Worker. Each folder shows whether it exists, and changes apply immediately. Each key is described in [Configuration](Configuration). Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell.
+The values from `config.env`, in separate sections: Library, Encoding, Obsidian, Display, Files page, Notifications, Status, Scans, Replace, Plex, Worker. Each folder shows whether it exists, and changes apply immediately. Each key is described in [Configuration](Configuration). Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell.
 
 Under **Library**, each [share](Shares) is a card with its folder, name and preset, an **Initial scan** or **Full rescan** button and a delete button.
+
+Under **Files page**:
+- **Default filters:** the codecs, statuses and date filter the Files page starts with. Nothing ticked shows all files. They apply to everyone using the web UI (there are no user accounts).
+- **Date added filters:** the choices under "Added" on the Files page. Each has a label and a range: newer than an amount and/or older than another, in hours, days, weeks, months or years (months and years by the calendar). Examples: newer than 2 weeks ("Last 2 weeks"), newer than 3 months and older than 1 month ("1 to 3 months ago"), older than 1 year. An empty label is filled in from the range. The arrows change the order, the bin deletes a filter, **Add a filter** adds one. A default that uses a filter follows it when its range is changed. **Custom range…** with two dates is always offered on the Files page as well.
 
 ## Notifications
 
@@ -76,7 +86,7 @@ Notifications pop up in the bottom right corner of any open page (above the tab 
 | Run finished / interrupted | A worker run of two or more files finished (with a summary like "12 encoded, 1 failed"), or was interrupted because a share or the output folder went offline (with how many files went back into the queue). Also comes when the run ended while the web UI wasn't running. |
 | Replaced / Replace failed | A replace job was done or failed. A bulk replace becomes one notification ("8 files replaced"). |
 | Plex not updated | Plex didn't pick up a replaced file (see [Replacing originals → Plex](Replacing-Originals#plex)). Part of the "Replaces" kind in Settings → Notifications. |
-| Scan finished / New files found / Scan failed | A manual scan finished, any scan found new files to encode (the link opens the Files page filtered to the last 24 hours), or a scan failed. Automatic scans that found nothing new stay quiet. |
+| Scan finished / New files found / Scan failed | A manual scan finished, any scan found new files to encode (the link opens the Files page filtered to the last 24 hours, even if that isn't one of your date filters), or a scan failed. Automatic scans that found nothing new stay quiet. |
 | Not reachable / Reachable again | A share or the output folder went offline or came back. |
 | Old originals deleted | Kept originals were deleted automatically (`KEEP_ORIGINALS_DAYS`). |
 
