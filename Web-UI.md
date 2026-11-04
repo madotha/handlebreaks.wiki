@@ -1,4 +1,4 @@
-The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones: on a phone, the pages are in a tab bar at the bottom, file lists show compact two-line rows (tap a file name for bitrate, duration and date added), and dialogs open from the bottom. Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does. It is tested in Chromium (Chrome, Edge), WebKit (Safari) and Firefox.
+The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones: on a phone, the pages are in a tab bar at the bottom, file lists show compact two-line rows (see [Files on a phone](#files-on-a-phone)), and dialogs open from the bottom. Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does. It is tested in Chromium (Chrome, Edge), WebKit (Safari) and Firefox.
 
 There is **no login yet**, see [Security](Security).
 
@@ -22,6 +22,17 @@ All scanned videos as a folder tree with codec, resolution, bitrate, duration, s
 - **Replacing:** files awaiting review have a **Replace…** button (the arrows icon) and a bin to [delete the encode](Replacing-Originals#not-happy-with-an-encode) (optionally encoding the file again with another preset); a replace that waits for the worker has an **×** to cancel it. Ticked files can be replaced together with **Replace selected…**. While replaces are ongoing, a [progress bar](Replacing-Originals#progress) at the top of the page shows them. See [Replacing originals](Replacing-Originals).
 - **Folder counts:** next to each folder name, how many of its files are offered, queued, waiting for review and failed.
 - **Columns:** drag the edge of a column header to change its width, and use **Columns** (next to the sort buttons) to hide columns you don't need. One setting applies to all folders and is remembered in your browser. The table header stays visible while you scroll.
+
+### Files on a phone
+
+On a phone the page is laid out to show as many folders and files as possible:
+
+- The totals are one line at the top instead of four cards.
+- **Folders** take two lines: name and size, then the optimized bar, percentage and folder counts. The round-arrow button shows once a folder is open.
+- **Files** take two lines: the name, then codec, resolution, bitrate, size and status. The status always stays on that line; if the values don't fit, they continue below each other next to it. Long names are shortened there: codecs ("HEVC", "AVC", "MPEG-4") and statuses ("To review", "Filtered", "Baseline"). **Already optimized** isn't repeated when the green codec badge says it. Files with an encode show Replace and the bin next to the name, and the bitrate before → after the encode.
+- **Tap a file name** to show its duration and date added and the round-arrow button to scan it again.
+- **Columns** (next to the sort buttons) hides values in the rows as well, e.g. the bitrate. Your phone remembers its own choice.
+- The bar with the selected count, **Preset**, **Queue for encoding** and **Replace selected…** appears above the tab bar as soon as something is ticked.
 
 ## Status
 
