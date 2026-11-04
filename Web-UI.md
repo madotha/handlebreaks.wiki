@@ -1,4 +1,4 @@
-The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones: on a phone, the pages are in a tab bar at the bottom, file lists show compact two-line rows (see [Files on a phone](#files-on-a-phone)), and dialogs open from the bottom. Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does. It is tested in Chromium (Chrome, Edge), WebKit (Safari) and Firefox.
+The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones (see [On a phone](#on-a-phone)) and can be [installed as an app](#install-it-as-an-app). Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does. It is tested in Chromium (Chrome, Edge), WebKit (Safari) and Firefox.
 
 There is **no login yet**, see [Security](Security).
 
@@ -33,6 +33,7 @@ On a phone the page is laid out to show as many folders and files as possible:
 - **Tap a file name** to show its duration and date added and the round-arrow button to scan it again.
 - **Columns** (next to the sort buttons) hides values in the rows as well, e.g. the bitrate. Your phone remembers its own choice.
 - The bar with the selected count, **Preset**, **Queue for encoding** and **Replace selected…** appears above the tab bar as soon as something is ticked.
+- While you scroll through an open folder, the path of the open folders (e.g. **Shows › Northwind Station (2018) › Season 02**) stays below the header. Tap a folder in it to close that folder and jump back to it.
 
 ## Status
 
@@ -67,6 +68,12 @@ Every encode result (done, failed, stopped, missing, already exists) and every f
 
 The originals that **Replace…** kept in `.replaced/`, with size, date and the space the encode saved; the line above the list adds up their size and how much replacing them saved (recorded for replaces since version 3.13). Delete selected ones or all older than N days, permanently. A warning marks an original whose replacing file is no longer in the library or can't be checked (share not reachable), or that Plex didn't pick up ("Plex not updated"). Originals whose replacement is missing or can't be checked are not deleted unless you tick them and **Also when the replacement is missing**. With `KEEP_ORIGINALS_DAYS` they are deleted automatically, except those whose replacement Plex hasn't confirmed or that is missing.
 
+### Status on a phone
+
+- The current encode is one line at the top (percentage, file, time left and a thin progress bar) that stays visible while you scroll. The arrow next to it opens the full panel with fps, the position in the queue and the Stop buttons.
+- The buttons for ticked entries (e.g. **Replace selected…**, **Dismiss selected**) appear in a bar at the bottom while something is ticked. The actions for the whole list (**Replace all finished…**, **Dismiss all shown**, **Dismiss older than…**, **Delete history data…**, **Remove all waiting**) are in the **More** menu next to **Select all shown**.
+- The explanation below each list shows two lines; **More** shows all of it.
+
 ## Stats
 
 At the top, a **fun fact** about your library, a different one on every visit: how long it would take to watch everything, how high a stack of DVDs or floppy disks it would fill, how much encoding the rest could free, the biggest file, the oldest title and more. Runtimes over 6 hours and bitrates over 150 Mbit/s are treated as probe glitches and left out.
@@ -86,6 +93,28 @@ Under **Library**, each [share](Shares) is a card with its folder, name and pres
 Under **Files page**:
 - **Default filters:** the codecs, statuses and date filter the Files page starts with. Nothing ticked shows all files. They apply to everyone using the web UI (there are no user accounts).
 - **Date added filters:** the choices under "Added" on the Files page. Each has a label and a range: newer than an amount and/or older than another, in hours, days, weeks, months or years (months and years by the calendar). Examples: newer than 2 weeks ("Last 2 weeks"), newer than 3 months and older than 1 month ("1 to 3 months ago"), older than 1 year. An empty label is filled in from the range. The arrows change the order, the bin deletes a filter, **Add a filter** adds one. A default that uses a filter follows it when its range is changed. **Custom range…** with two dates is always offered on the Files page as well.
+
+## On a phone
+
+The web UI adapts to phones: the pages are in a tab bar at the bottom, file lists use compact rows (see [Files on a phone](#files-on-a-phone) and [Status on a phone](#status-on-a-phone)), dialogs open from the bottom, text fields are large enough that the iPhone doesn't zoom in, and a tap anywhere in a row's checkbox cell ticks it. The **Status** tab shows how many files await review, and on phones a ring around its icon shows the progress of the current encode; **Files** shows a dot while a scan runs (on the computer, the same badges are on the tabs at the top).
+
+### Install it as an app
+
+On a phone, tablet or computer, Handlebreaks can be added to the home screen (or the dock) and then opens like an app: full screen without the browser's address bar, with its own icon, starting on the Status page.
+
+- **iPhone and iPad (Safari):** Share → **Add to Home Screen**.
+- **Android (Chrome):** menu → **Add to Home screen** (or **Install app**).
+- **Chrome or Edge on a computer:** the install icon at the end of the address bar.
+
+On Android, long-pressing the icon offers shortcuts to Status, Awaiting review and Files (right-click on a computer). The app follows the theme you choose with the button at the top right, also in the status bar. Pull down at the top of a page to refresh it: Status and Files refresh in place and keep what is ticked and which folders are open.
+
+The home-screen icon is the amber logo on a dark tile in both light and dark mode: iOS can't take a separate dark icon from a web app and darkens it itself, which a dark tile survives. If you added Handlebreaks to your home screen before version 3.23, remove it and add it again to get the new icon.
+
+When the address is `https` (or `localhost` on the computer itself), the app also keeps its styles and scripts, and shows a page of its own when the server can't be reached, e.g. the Mac is asleep or you are outside your network: **Handlebreaks isn't reachable**. It checks every few seconds and opens the page as soon as the server answers again. Over plain `http://<IP>:7979` browsers don't allow this part: the app still installs on iPhone and iPad, Android adds it as a shortcut, and an unreachable server shows the browser's error page. For `https` put a reverse proxy in front (see [Security](Security)). Pages and data are never kept on the device; the app always shows the server's current state.
+
+### Tab bar while scrolling
+
+On a phone, the tab bar at the bottom slides away while you scroll down, so together with the browser's hiding address bar almost the whole screen shows the list. Scrolling up a little, or reaching the top or the end of the page, brings it back. The selection bar of the Files page, notifications and the preset editor's **Save** bar move down with it.
 
 ## Notifications
 
