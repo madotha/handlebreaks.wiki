@@ -16,7 +16,7 @@ Scans can also update an Obsidian note with the to-do list. Steps 1 and 2 can be
 ## Pages
 
 **Setup**
-- [Choose a setup](Choose-a-Setup): native on macOS, Docker, or both
+- [Choose a setup](Choose-a-Setup): native on macOS, Docker, or both, or [let an AI coding agent set it up](Choose-a-Setup#set-it-up-with-an-ai-coding-agent)
 - [Performance](Performance): encoding speed natively and in Docker, with measurements
 - [Setup A: native on macOS](Setup-A-Native-macOS)
 - [Setup B: Docker](Setup-B-Docker)
