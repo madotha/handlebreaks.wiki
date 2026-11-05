@@ -14,6 +14,7 @@
 | Single sign-on: the provider shows "invalid redirect URI" | Register exactly the redirect URL shown under Settings → Login & security at the provider; behind a reverse proxy, set **Redirect URL** to the address the browser sees |
 | Single sign-on: "certificate isn't trusted" or "can't be reached" | The machine running the web UI (in Docker: the container) must reach the issuer URL and trust its certificate; self-signed certificates aren't supported |
 | Single sign-on: "ID token has expired" or "issued in the future" | The clocks of the provider and the web UI's machine differ by more than 2 minutes |
+| Two-factor: the code is always wrong | The clocks of the phone and the machine running Handlebreaks must agree within about 30 seconds (turn on automatic time on both). No phone and no recovery code: `python3 webui.py --disable-mfa` on the machine (Docker: `docker compose exec encoding python3 webui.py --disable-mfa`) |
 | Signed out on every device at once | Someone changed the password or used **Sign out everywhere else**, or `.secret_key` was deleted |
 | An encode failed | `logs/fail-<date>.log` contains HandBrake's log |
 | Docker: folders show ✗ in the settings | Paths in `.env` and Docker Desktop file sharing |

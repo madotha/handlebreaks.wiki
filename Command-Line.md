@@ -32,6 +32,7 @@ The numbers always refer to the list from the latest scan; they stay the same un
 ```bash
 python3 webui.py --set-password             # new password for the account (asks twice); signs out every device
 python3 webui.py --set-password --user NAME # also rename it, or create the account without the setup code
+python3 webui.py --disable-mfa              # turn off two-factor authentication (lost phone and recovery codes)
 python3 webui.py --check-settings           # config.example.env keys without a settings field
 ```
 

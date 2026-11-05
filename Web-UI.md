@@ -10,6 +10,17 @@ Every page needs a login. There is one account, with a user name and password.
 - **Forgot the password?** On the machine running Handlebreaks: `python3 webui.py --set-password` in the install folder, or `docker compose exec encoding python3 webui.py --set-password` (Setup C: with `-f docker-compose.yml -f docker-compose.hybrid.yml`). It asks for a new password twice and signs out every device. See [Command line](Command-Line#web-ui-account).
 - **Sign-in methods:** user name and password, and [single sign-on](#single-sign-on-oidc). The password login can only be turned off once single sign-on has worked, see below.
 
+### Two-factor authentication
+
+Protects the password login with a second factor: a 6-digit code from an authenticator app on your phone (Google Authenticator, 1Password, Authy, Bitwarden, Microsoft Authenticator …), so a stolen password alone isn't enough.
+
+1. Settings → Login & security → **Set up two-factor authentication**.
+2. Scan the QR code with the app, or add the key by hand (time-based, 6 digits, 30 seconds). On the phone itself, **open in the authenticator app** adds it directly.
+3. Enter the code the app shows and your current password, then **Turn on**. Every other device has to sign in again.
+4. Save the **10 recovery codes** shown once (password manager or printout). Each works once instead of a code, e.g. when the phone is lost. **New recovery codes** makes new ones and invalidates the old.
+
+Signing in then asks for the code after the password; a code works only once. **Turn off** needs the password and a current code. Lost the phone and the recovery codes? On the machine running Handlebreaks, `python3 webui.py --disable-mfa` (Docker: `docker compose exec encoding python3 webui.py --disable-mfa`) turns it off. Single sign-on doesn't use it: there, the provider's own second factor applies.
+
 ### Single sign-on (OIDC)
 
 Sign in with an OpenID Connect provider you already run, such as Pocket ID, Authelia, Authentik or Keycloak. The sign-in page then shows **Sign in with …**.
