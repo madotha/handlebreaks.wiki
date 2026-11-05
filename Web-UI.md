@@ -12,7 +12,7 @@ All scanned videos as a folder tree with codec, resolution, bitrate, duration, s
 - **Filters:** the panel left of the list (on phones, the **Filters** button opens it from the side). Every choice shows how many files it would give with the other filters, and applies with one click (on phones with **Show files**):
   - **Codec:** "Optimized codecs", "Other codecs", "Not probed", and under **Single codecs** each codec found. Several can be ticked; a file matches any of them.
   - **Status:** offered, queued, awaiting review, already optimized and the others. Several can be ticked.
-  - **Added:** any time, the date filters set under [Settings → Files page](#settings) (by default the last 24 hours, 7 days and 30 days), or **Custom range…** with two dates. "Added" is when a scan first found the file, for older files their file date.
+  - **Added:** any time, the date filters set under [Settings → Pages](#settings) (by default the last 24 hours, 7 days and 30 days), or **Custom range…** with two dates. "Added" is when a scan first found the file, for older files their file date.
   - The search field above the list searches file and folder names (press Enter).
 
   Active filters show as chips above the list; × removes one, **Clear all** shows every file. With a filter active, the folders show how many of their files match. The ✕ in the panel (or the **Filters** button) hides it to give the list the whole width, and the page remembers that. On screens narrower than 1440 px it starts hidden until you show it, so the table keeps its room. **Default filters** (Settings → Files page) apply whenever the page opens, for example "Other codecs" and "Last 24 hours"; **Reset to default** returns to them.
@@ -86,12 +86,23 @@ Create, edit, import, export and delete HandBrake presets. See [Presets](Presets
 
 ## Settings
 
-The values from `config.env`, in separate sections: Library, Encoding, Obsidian, Display, Files page, Notifications, Status, Scans, Replace, Plex, Worker. Each folder shows whether it exists, and changes apply immediately. Each key is described in [Configuration](Configuration). Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell.
+The values from `config.env`, grouped by what they are for:
 
-Under **Library**, each [share](Shares) is a card with its folder, name and preset, an **Initial scan** or **Full rescan** button and a delete button.
+| Group | Page | What it holds |
+|---|---|---|
+| Library | **Shares & scans** | The [shares](Shares), each a card with its folder, name and preset, an **Initial scan** or **Full rescan** button and a delete button; automatic rescans and parallel ffprobe calls ([Scanning](Scanning)). |
+| Encoding | **Encoding** | The default preset (with the preset each share uses), the output folder, and in Docker whether the container encodes. |
+| Review & replace | **Replace** | The name **Replace…** suggests (codec tags, your release group, the quality), with an example that follows what you type; whether originals are kept and when kept ones are deleted ([Replacing originals](Replacing-Originals)). |
+| Integrations | **Plex**, **Obsidian** | The Plex connection with **Test connection** ([Connecting Plex](Replacing-Originals#connecting-plex)); the notes folder. |
+| Interface | **Appearance**, **Notifications**, **Pages** | Theme, accent color, text size, density, contrast, animations and the date format; [notifications](#notifications); the Files page's default and date filters and how long the Status page's History shows entries. |
+| System | **About** | Version, how this install runs, HandBrakeCLI (here and on the worker), ffprobe, the data folder, settings file and database. |
 
-Under **Files page**:
-- **Default filters:** the codecs, statuses and date filter the Files page starts with. Nothing ticked shows all files. They apply to everyone using the web UI (there are no user accounts).
+Each key is described in [Configuration](Configuration). Every setting shows its default; a dot marks one that differs from it, and **Reset to default** sets it back. **Save** is enabled once something changed; while there are unsaved changes a bar with **Save** and **Discard** stays at the bottom of the screen, and leaving the page asks first. Folder fields show for each path whether it exists while you type. Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell. On a phone, **Settings** opens a list of all pages.
+
+Under **Appearance**, a change shows right away while you choose, and **Discard** brings the saved look back. The theme there applies to every browser; the theme button at the top right changes it for one browser only, and the Appearance page then shows a note with **Follow this setting** to undo that.
+
+Under **Pages**, **Files page**:
+- **Default filters:** the codecs, statuses and date filter the Files page starts with. Nothing ticked shows all files. They apply to everyone using the web UI.
 - **Date added filters:** the choices under "Added" on the Files page. Each has a label and a range: newer than an amount and/or older than another, in hours, days, weeks, months or years (months and years by the calendar). Examples: newer than 2 weeks ("Last 2 weeks"), newer than 3 months and older than 1 month ("1 to 3 months ago"), older than 1 year. An empty label is filled in from the range. The arrows change the order, the bin deletes a filter, **Add a filter** adds one. A default that uses a filter follows it when its range is changed. **Custom range…** with two dates is always offered on the Files page as well.
 
 ## On a phone

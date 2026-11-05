@@ -52,13 +52,9 @@ Without them, do it by hand: **Analyze** the item, or **Scan Library Files** wit
 ### Connecting Plex
 
 1. Get the token of your Plex server. On the Mac running Plex Media Server: `defaults read com.plexapp.plexmediaserver PlexOnlineToken`. Or in Plex Web: an item → ⋯ → Get Info → View XML, the address ends in `X-Plex-Token=…`. Treat it like a password.
-2. Add to `config.env` (gitignored; the token isn't editable or shown in the web UI):
-   ```bash
-   PLEX_URL="http://127.0.0.1:32400"
-   PLEX_TOKEN="…"
-   ```
+2. Under **Settings → Plex**, enter the server URL and the token and save. The token is write-only: the page shows whether one is set, with **Replace** and **Remove**, but never shows it again. When you change the URL to another server, enter the token again; a stored token is only sent to the servers it was entered for. (Or set `PLEX_URL` and `PLEX_TOKEN` in `config.env`.)
    In the mixed setup ([Setup C](Setup-C-Docker-and-Native-Encoding)), list both addresses, the Mac's and the one seen from the container: `PLEX_URL="http://127.0.0.1:32400 http://host.docker.internal:32400"`. The first that answers is used.
-3. **Settings → Plex** shows whether the connection works and which Plex libraries match your shares.
+3. **Test connection** shows whether the connection works and which Plex libraries match your shares; it tests what is on the form, before saving, and runs by itself when the page opens with a saved URL and token.
 
 ### Plex sees other paths
 

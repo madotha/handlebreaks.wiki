@@ -1,4 +1,4 @@
-The library consists of shares: folders that are scanned (read only), each with a name and a preset. There's no fixed split into movies and TV shows; use as many shares as your library has folders. Manage them in the web UI (**Settings → Library**) or in `config.env`:
+The library consists of shares: folders that are scanned (read only), each with a name and a preset. There's no fixed split into movies and TV shows; use as many shares as your library has folders. Manage them in the web UI (**Settings → Shares & scans**) or in `config.env`:
 
 ```bash
 SHARE_1="/Volumes/Media/Movies:/media/Movies"

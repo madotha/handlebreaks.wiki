@@ -33,9 +33,15 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 
 | Key | Meaning |
 |---|---|
-| `DATE_FORMAT` | How the web UI shows dates, always followed by the time (24 h): `YYYY-MM-DD` (default), `DD-MM-YYYY`, `MM-DD-YYYY`, `DD.MM.YYYY`, `DD/MM/YYYY` or `MM/DD/YYYY`. Settings → Display. The date pickers of the Files filter follow the browser's language instead. |
-| `FILES_DEFAULT_FILTERS` | Filters the Files page starts with, as a query string: `codec` (`group:good`, `group:other`, `unknown` or a codec name such as `h264`), `status` (`offer`, `queued`, `waiting`, `h265`, `bad`, `skipped`, `baseline`; may repeat) and `added` (a range from `ADDED_FILTERS`), e.g. `codec=group%3Aother&added=24h`. Empty = all files. Settings → Files page. |
-| `ADDED_FILTERS` | The "Added" choices of the Files page: `label=range` pairs separated by `;`. A range is `<newer>-<older>`, each a number with `h`, `d`, `w`, `m` (months) or `y` (years), either side optional: `24h` = last 24 hours, `3m-1m` = 1 to 3 months ago, `-1y` = older than a year. Missing = last 24 hours, 7 days and 30 days; empty = none (the custom date range is always offered). Settings → Files page. |
+| `DATE_FORMAT` | How the web UI shows dates, always followed by the time (24 h): `YYYY-MM-DD` (default), `DD-MM-YYYY`, `MM-DD-YYYY`, `DD.MM.YYYY`, `DD/MM/YYYY` or `MM/DD/YYYY`. Settings → Appearance. The date pickers of the Files filter follow the browser's language instead. |
+| `FILES_DEFAULT_FILTERS` | Filters the Files page starts with, as a query string: `codec` (`group:good`, `group:other`, `unknown` or a codec name such as `h264`), `status` (`offer`, `queued`, `waiting`, `h265`, `bad`, `skipped`, `baseline`; may repeat) and `added` (a range from `ADDED_FILTERS`), e.g. `codec=group%3Aother&added=24h`. Empty = all files. Settings → Pages. |
+| `ADDED_FILTERS` | The "Added" choices of the Files page: `label=range` pairs separated by `;`. A range is `<newer>-<older>`, each a number with `h`, `d`, `w`, `m` (months) or `y` (years), either side optional: `24h` = last 24 hours, `3m-1m` = 1 to 3 months ago, `-1y` = older than a year. Missing = last 24 hours, 7 days and 30 days; empty = none (the custom date range is always offered). Settings → Pages. |
+| `UI_THEME` | `auto` (default: follow the system), `light` or `dark`. The theme button in the header overrides it for one browser. Settings → Appearance, like the other `UI_` keys. |
+| `UI_ACCENT` | Color of buttons, links and selections: `amber` (default), `blue`, `teal`, `violet`, `pink` or `graphite`. Status and codec colors don't change. |
+| `UI_TEXT_SIZE` | `small`, `normal` (default) or `large`: text, buttons and tables scale together. |
+| `UI_DENSITY` | `comfortable` (default) or `compact`: tighter rows and controls on wider screens; phones keep their tap targets. |
+| `UI_CONTRAST` | `normal` (default) or `more`: darker secondary text and borders (lighter in dark mode). |
+| `UI_MOTION` | `system` (default: follow the system's reduce-motion setting) or `reduce`: no sliding bars, popup animations or spinners. |
 | `NOTIFY_SECONDS` | How long a [notification](Web-UI#notifications) stays before it hides itself, in seconds. `8` (default); `0` = until you close it. Settings → Notifications. |
 | `NOTIFY_ERRORS_STAY` | `1` (default): failed encodes, replaces and scans stay until you close them, whatever `NOTIFY_SECONDS` says. |
 | `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup` (default: all of them); `none` = no notifications. |
@@ -50,7 +56,7 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | `RENAME_CODEC_TAGS` | Tag per codec for the name suggested by **Replace…**, as `codec=tag` pairs. Empty = `hevc=x265 av1=AV1 vvc=VVC h264=x264`. |
 | `RENAME_QUALITY` | `1` (default) adds the encode's quality after the release group in the suggested name: `.rf20` for constant quality, `.avg2000` for average bitrate. `0` = off. |
 | `RENAME_GROUP` | Optional: your release group, replacing the original one after the codec tag in the suggested name (e.g. `donm`). Empty = keep it. |
-| `PLEX_URL`, `PLEX_TOKEN` | Optional: Plex server address(es) and token, so Plex is refreshed and checked after **Replace…**. See [Connecting Plex](Replacing-Originals#connecting-plex). The token is never shown in the web UI. |
+| `PLEX_URL`, `PLEX_TOKEN` | Optional: Plex server address(es) and token, so Plex is refreshed and checked after **Replace…**. See [Connecting Plex](Replacing-Originals#connecting-plex). Both are set under Settings → Plex. The token is write-only there: the page only shows whether one is set and never sends it to the browser, and a URL that names another server needs the token again. |
 | `PLEX_PATH_MAP` | Optional: `worker path=Plex path` pairs separated by `;`, if Plex sees the library under other paths (e.g. Plex on the NAS). See [Plex sees other paths](Replacing-Originals#plex-sees-other-paths). |
 
 ## Environment variables

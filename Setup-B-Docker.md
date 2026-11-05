@@ -39,7 +39,7 @@ services:
       - /Volumes/Archive/Shows:/media/Archive:ro
 ```
 
-Then add the share under **Settings → Library** with the container path (here `/media/Archive`) after the `:`, and restart with `docker compose up -d`.
+Then add the share under **Settings → Shares & scans** with the container path (here `/media/Archive`) after the `:`, and restart with `docker compose up -d`.
 
 ## 2. Start
 
@@ -49,7 +49,7 @@ docker compose up -d
 
 The first start downloads the image.
 
-On first start the container creates `config.env` in its data volume, with two example shares (`/media/Movies` and `/media/Shows`), and imports the bundled preset as the default. Adjust the shares to your folders under **Settings → Library**.
+On first start the container creates `config.env` in its data volume, with two example shares (`/media/Movies` and `/media/Shows`), and imports the bundled preset as the default. Adjust the shares to your folders under **Settings → Shares & scans**.
 
 ## 3. Open the web UI
 

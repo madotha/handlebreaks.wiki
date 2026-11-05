@@ -1,4 +1,4 @@
-A scan walks every [share](Shares), reads each video with ffprobe (codec, resolution, duration, bitrate) and sorts it. Start one with **Scan now** on the Files or Status page, per share under **Settings → Library**, or with `python3 encoding.py scan` (see [Command line](Command-Line)).
+A scan walks every [share](Shares), reads each video with ffprobe (codec, resolution, duration, bitrate) and sorts it. Start one with **Scan now** on the Files or Status page, per share under **Settings → Shares & scans**, or with `python3 encoding.py scan` (see [Command line](Command-Line)).
 
 ## How files are sorted
 
@@ -22,13 +22,13 @@ New files are marked as new in the list and in the Obsidian note, files whose la
 
 ## Single shares, files and folders
 
-- Under **Settings → Library**, a new share has an **Initial scan** button, and every scanned share has a **Full rescan** button that re-reads all its files with ffprobe (e.g. after files were replaced without their size or date changing). Both only touch that share; the other shares keep their data. On the command line: `scan --share N [--force]`.
+- Under **Settings → Shares & scans**, a new share has an **Initial scan** button, and every scanned share has a **Full rescan** button that re-reads all its files with ffprobe (e.g. after files were replaced without their size or date changing). Both only touch that share; the other shares keep their data. On the command line: `scan --share N [--force]`.
 - The round-arrow button next to every file and folder on the Files page scans just that file or folder again, re-reading it with ffprobe.
 - **Scan now** scans all shares and only reads new or changed files.
 
 ## Automatic rescan
 
-Set `SCAN_INTERVAL` to a number of minutes (in the web UI under **Settings → Scans**, or in `config.env`) to rescan all shares automatically, e.g. `SCAN_INTERVAL=30` for every 30 minutes. `0` turns it off, which is the default.
+Set `SCAN_INTERVAL` to a number of minutes (in the web UI under **Settings → Shares & scans**, or in `config.env`) to rescan all shares automatically, e.g. `SCAN_INTERVAL=30` for every 30 minutes. `0` turns it off, which is the default.
 
 - The web UI checks once a minute whether the last scan (manual or automatic) is at least that old, and then starts a normal scan of all shares: only new or changed files are read with ffprobe.
 - It runs inside the web UI process, so it works whenever the web UI runs: always in Docker, and natively when the web UI's launchd agent is installed. Without the web UI, schedule `python3 encoding.py scan` yourself (e.g. a launchd job with `StartInterval` or a cron job).
