@@ -20,6 +20,7 @@ Everything Handlebreaks creates lives in the data folder: the program folder, `$
 | `.handbrake-cache.json` | HandBrakeCLI's encoders and built-in presets, read again when HandBrakeCLI changes |
 | `.secret_key` | Key for the web UI's session cookies, created once. Deleting it signs out every browser |
 | `auth.json` | The web UI's account: user name and password hash, the two-factor secret and recovery code hashes, the session generation and which single sign-on provider has worked (readable only by its owner). Include it in backups; without it the web UI asks for a new account |
+| `api-tokens.json` | The [API](API) tokens: name, scopes, expiry, allowed addresses, last use, and only a SHA-256 hash of each token (readable only by its owner). Include it in backups, or create new tokens after a restore |
 | `.setup-code` | The one-time code for creating the account; only exists until the account does |
 
 In the output folder:

@@ -44,7 +44,7 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | `UI_MOTION` | `system` (default: follow the system's reduce-motion setting) or `reduce`: no sliding bars, popup animations or spinners. |
 | `NOTIFY_SECONDS` | How long a [notification](Web-UI#notifications) stays before it hides itself, in seconds. `8` (default); `0` = until you close it. Settings → Notifications. |
 | `NOTIFY_ERRORS_STAY` | `1` (default): failed encodes, replaces and scans stay until you close them, whatever `NOTIFY_SECONDS` says. |
-| `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup` (default: all of them); `none` = no notifications. |
+| `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup`, `api` (API tokens about to expire) (default: all of them); `none` = no notifications. |
 | `HISTORY_KEEP_DAYS` | How many days the Status page's History shows results and finished replaces. Older entries are only hidden, nothing is deleted. `30` (default); `0` = always show. |
 
 ### Login
@@ -62,6 +62,13 @@ The account itself (user name, password hash) isn't in `config.env` but in `auth
 | `AUTH_OIDC_ALLOWED_USERS`, `AUTH_OIDC_ALLOWED_GROUPS` | Who may sign in: user names, e-mail addresses or subject IDs (`*` = everyone the provider lets in), and groups from the `groups` claim, each separated by spaces. One of both is required. |
 | `AUTH_OIDC_REDIRECT_URL` | Only behind a reverse proxy that changes the address: the full public URL of `/login/oidc/callback`. Empty = taken from the page's address. |
 | `AUTH_SESSION_DAYS` | How long **Keep me signed in** lasts after the last visit, in days. `30` (default); `0` = always only until the browser closes. |
+
+### API
+
+| Key | Meaning |
+|---|---|
+| `API_ENABLED` | `1` (default): answer [API](API) requests that carry a valid token; `0`: every `/api/` address answers 404 (tokens are kept). Also an environment variable, which wins. Settings → API. |
+| `API_TRUSTED_PROXIES` | Addresses or networks of reverse proxies whose `X-Forwarded-For` header names the real client, for the allowed addresses of a token. Empty (default) = the connecting address counts. |
 
 ### Replacing originals
 

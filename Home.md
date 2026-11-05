@@ -29,6 +29,7 @@ Scans can also update an Obsidian note with the to-do list. Steps 1 and 2 can be
 - [Scanning](Scanning): how files are sorted, single shares, automatic rescans
 - [Replacing originals](Replacing-Originals), including connecting Plex
 - [Restarts and offline shares](Restarts-and-Offline-Shares)
+- [API](API): tokens, scopes, endpoints, Homepage dashboard
 
 **Reference**
 - [Configuration](Configuration): every `config.env` key and environment variable

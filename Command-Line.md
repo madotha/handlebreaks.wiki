@@ -37,3 +37,16 @@ python3 webui.py --check-settings           # config.example.env keys without a 
 ```
 
 `--set-password` also turns the password login back on if it was turned off. Without a terminal it reads the password from the first line of its input, e.g. `docker compose exec -T encoding python3 webui.py --set-password < pw.txt`. Natively run it with the web UI's Python (`.venv/bin/python3 webui.py …`); in Docker prefix it with `docker compose exec encoding` (Setup C: with both compose files).
+
+## API tokens
+
+```bash
+python3 webui.py --create-token NAME --scopes dashboard          # prints the token once (stdout); scopes: a set (dashboard, read) or names separated by commas
+python3 webui.py --create-token NAME --scopes status:read,queue:read --expires 30 --allow 192.168.1.20
+python3 webui.py --list-tokens                                   # id, state, name, scopes, expiry, last use
+python3 webui.py --revoke-token ID                               # or --revoke-token all
+python3 webui.py --check-api                                     # API routes without scope or docs (the image workflow runs it)
+```
+
+`--expires` takes 30, 90 (default), 365 or `never`. In Docker, prefix the commands with `docker compose exec encoding`. See [API](API).
+

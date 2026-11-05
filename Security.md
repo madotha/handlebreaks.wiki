@@ -8,3 +8,15 @@
 - Settings entered in the web UI can't contain anything the shell would run when it reads `config.env`: `$HOME` is allowed, but no other `$`, quotes or backslashes.
 - Only files from the scanned inventory can be queued from the web UI, so no arbitrary paths reach the worker.
 - The tool never modifies originals unless you click **Replace…**, and even then it keeps the original by default (in `<output folder>/.replaced/`). A replace never overwrites another file.
+
+## API
+
+The [API](API) only answers requests with a token; the web UI's session is never accepted there, so websites can't use your browser against it.
+
+- Tokens are created in Settings → API (with your password, and the two-factor code if it's on, or a fresh single sign-on) or on the command line, and shown once. Only a SHA-256 hash is stored, in `api-tokens.json` (readable only by its owner).
+- Each token has scopes (read-only in version 1) and expires after 90 days by default; it can be limited to certain addresses and revoked at once. Settings → API shows when and from where each token was last used, and a notification warns 7 days before one expires.
+- No scope reaches tokens, the account, settings or secrets; responses never contain the Plex token, the OIDC secret, password hashes or share paths.
+- Failed authentication is slowed down per address; each token may make 120 requests per minute.
+- Over plain `http` a token crosses the network unencrypted, like the password. Keep the API on the machine's or Docker's network, or use https.
+- `API_ENABLED=0` switches the API off completely.
+

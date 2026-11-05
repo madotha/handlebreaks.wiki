@@ -11,6 +11,10 @@ Every page needs a login. There is one account, with a user name and password.
 - **Forgot the password?** On the machine running Handlebreaks: `python3 webui.py --set-password` in the install folder, or `docker compose exec encoding python3 webui.py --set-password` (Setup C: with `-f docker-compose.yml -f docker-compose.hybrid.yml`). It asks for a new password twice and signs out every device. See [Command line](Command-Line#web-ui-account).
 - **Sign-in methods:** user name and password, and [single sign-on](#single-sign-on-oidc). The password login can only be turned off once single sign-on has worked, see below.
 
+### API tokens
+
+**Settings → API** creates and revokes the tokens other programs (e.g. a Homepage dashboard) use to read from Handlebreaks, shows when and from where each was last used, and lists every endpoint. See [API](API).
+
 ### Two-factor authentication
 
 Protects the password login with a second factor: a 6-digit code from an authenticator app on your phone (Google Authenticator, 1Password, Authy, Bitwarden, Microsoft Authenticator …), so a stolen password alone isn't enough.

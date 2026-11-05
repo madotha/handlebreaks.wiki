@@ -14,6 +14,7 @@
 - [Scanning](Scanning)
 - [Replacing originals](Replacing-Originals)
 - [Restarts and offline shares](Restarts-and-Offline-Shares)
+- [API](API)
 
 **Reference**
 - [Configuration](Configuration)
