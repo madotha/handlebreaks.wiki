@@ -47,6 +47,15 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup` (default: all of them); `none` = no notifications. |
 | `HISTORY_KEEP_DAYS` | How many days the Status page's History shows results and finished replaces. Older entries are only hidden, nothing is deleted. `30` (default); `0` = always show. |
 
+### Login
+
+The account itself (user name, password hash) isn't in `config.env` but in `auth.json` in the data folder, see [Signing in](Web-UI#signing-in).
+
+| Key | Meaning |
+|---|---|
+| `AUTH_PASSWORD_LOGIN` | `1` (default): sign in with user name and password. It stays on while it is the only sign-in method; the environment variable `AUTH_PASSWORD_LOGIN=1` and `webui.py --set-password` turn it back on whatever is set here. Settings → Login & security. |
+| `AUTH_SESSION_DAYS` | How long **Keep me signed in** lasts after the last visit, in days. `30` (default); `0` = always only until the browser closes. |
+
 ### Replacing originals
 
 | Key | Meaning |
@@ -66,6 +75,7 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | `ENCODING_DATA_DIR` | the program folder (Docker: `/data`) | Where `config.env`, `encoding.db`, `queue/`, `logs/` etc. live |
 | `ENCODING_DB_FILE` | `$ENCODING_DATA_DIR/encoding.db` | Database file. It must be on a local disk, not on a network share. |
 | `WEB_HOST`, `WEB_PORT` | `127.0.0.1`, `7979` (Docker: `0.0.0.0` inside the container) | Address of the web UI; also `webui.py --host/--port` |
+| `AUTH_PASSWORD_LOGIN` | not set | `1` turns the password login on, whatever `config.env` says (the way back in if another sign-in method fails). In Docker, set it under `environment:` in a `docker-compose.override.yml`. |
 | `WORKER_ENABLED` | not set | Docker only: overrides `WORKER_ENABLED` from `config.env` (set to `0` by `docker-compose.hybrid.yml`) |
 
 ## Docker: `.env`

@@ -7,6 +7,7 @@ The container runs the web UI and the scans, and the Mac keeps encoding natively
    ```bash
    docker compose -f docker-compose.yml -f docker-compose.hybrid.yml up -d
    ```
+5. Open <http://127.0.0.1:7979> and create the account with the setup code from `docker compose -f docker-compose.yml -f docker-compose.hybrid.yml logs encoding | grep "setup code"` (it is also in `.setup-code` in the native install folder), see [Signing in](Web-UI#signing-in).
 
 The container and the Mac then share `config.env`, `queue/` and `logs/`. Batches queued in the container are picked up by launchd on the Mac, and the Status page shows the Mac's progress. The container never encodes in this mode (`docker-compose.hybrid.yml` sets `WORKER_ENABLED=0`).
 

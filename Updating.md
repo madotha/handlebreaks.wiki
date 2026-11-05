@@ -21,7 +21,23 @@ docker compose up -d
 
 Setup C: first update the native installation as above (`git pull`, since the Mac's worker runs from it and the compose files live there), then the same two commands with `-f docker-compose.yml -f docker-compose.hybrid.yml`. If you build the image yourself (`docker-compose.build.yml`), `git pull` and `up -d --build` with that file instead.
 
-Releases are published as images for every version. `HANDLEBREAKS_TAG` in `.env` chooses which one: `3` (the default) follows every 3.x release, so a new major version, which may need manual steps, never arrives with `pull` alone.
+Releases are published as images for every version. `HANDLEBREAKS_TAG` in `.env` chooses which one: `4` (the default) follows every 4.x release, so a new major version, which may need manual steps, never arrives with `pull` alone.
+
+## Updating to version 4.0
+
+Version 4.0 adds a login to the web UI. Nothing else needs doing and your data stays; after the update the web UI asks you once to create the account:
+
+1. Update. **Native (Setup A):** as above. **Docker:** a major version doesn't arrive with `pull` alone, so first get the new `docker-compose.yml`, whose default image tag is now `4`, and remove `HANDLEBREAKS_TAG=3` from `.env` if you set it:
+   ```bash
+   curl -fsSLO https://raw.githubusercontent.com/madotha/handlebreaks/main/docker-compose.yml   # Setup B (the quick start); a clone: git pull
+   docker compose pull                                   # Setup C: git pull in the native folder, then both commands
+   docker compose up -d                                  #   with -f docker-compose.yml -f docker-compose.hybrid.yml
+   ```
+   If you changed `docker-compose.yml` itself, keep your changes in a `docker-compose.override.yml` instead, or just change the tag in the `image:` line to `4`.
+2. Open the web UI. It shows **Create the account** and asks for the setup code. Get it with `docker compose logs encoding | grep "setup code"` (Setup C: with `-f docker-compose.yml -f docker-compose.hybrid.yml`), natively from `logs/webui.log`, or from the file `.setup-code` in the data folder.
+3. Choose a user name and password. Every other browser and the installed app ask for them once.
+
+On a headless setup, or to script it: `docker compose exec encoding python3 webui.py --set-password --user NAME` creates the account without the setup code. See [Signing in](Web-UI#signing-in).
 
 ## Updating to version 3.21
 

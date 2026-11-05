@@ -1,6 +1,16 @@
 The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones (see [On a phone](#on-a-phone)) and can be [installed as an app](#install-it-as-an-app). Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does. It is tested in Chromium (Chrome, Edge), WebKit (Safari) and Firefox.
 
-There is **no login yet**, see [Security](Security).
+## Signing in
+
+Every page needs a login. There is one account, with a user name and password.
+
+- **First visit** (new installs, and existing ones after updating to 4.0): the web UI shows **Create the account**. Enter the **setup code**, then choose a user name and password (at least 8 characters). The code proves that you run the install: it is printed to the web UI's log when it starts (`docker compose logs encoding | grep "setup code"` in Docker, `logs/webui.log` or the terminal natively) and is in the file `.setup-code` in the data folder. It stays the same across restarts and is deleted once the account exists.
+- **Signing in:** with **Keep me signed in** (on by default) the browser stays signed in for 30 days after its last visit (`AUTH_SESSION_DAYS`); without it, until the browser closes. Pages you open while signed out bring you back to them after signing in, and a page left open after its login ended (signed out elsewhere, new password) goes to the sign-in page by itself.
+- **Settings → Login & security:** change the user name or password (both need the current password; a new password signs out every other device), **Sign out everywhere else**, **Sign out**. The person icon at the top right opens this page.
+- **Forgot the password?** On the machine running Handlebreaks: `python3 webui.py --set-password` in the install folder, or `docker compose exec encoding python3 webui.py --set-password` (Setup C: with `-f docker-compose.yml -f docker-compose.hybrid.yml`). It asks for a new password twice and signs out every device. See [Command line](Command-Line#web-ui-account).
+- Sign-in methods: the password login is the only one for now, so it can't be turned off. Single sign-on with OIDC (e.g. Pocket ID) is planned; once it is set up, the password login can be turned off under Settings → Login & security, and `AUTH_PASSWORD_LOGIN=1` as environment variable, or `--set-password`, turns it back on.
+
+More in [Security](Security).
 
 ## Files
 

@@ -26,8 +26,8 @@ open -e .env
 | `HOST_ENCODED_DIR` | Output folder | `/encoded` |
 | `HOST_NOTE_DIR` | Optional: Obsidian folder | `/notes` |
 | `WEB_PORT` | Optional: port on the Mac, default `7979` | `7979` |
-| `WEB_BIND` | Optional: who can reach the web UI. `127.0.0.1` (default) = only this Mac; `0.0.0.0` = every device in your network, at `http://<the Mac's IP>:7979` (plain http, not https). There is no login yet, see [Security](Security). | – |
-| `HANDLEBREAKS_TAG` | Optional: image version. `3` (default) follows every 3.x release, `latest` every release including new major versions, or a fixed version such as `3.21.0` | – |
+| `WEB_BIND` | Optional: who can reach the web UI. `127.0.0.1` (default) = only this Mac; `0.0.0.0` = every device in your network, at `http://<the Mac's IP>:7979` (plain http, not https), so use a strong password; see [Security](Security). | – |
+| `HANDLEBREAKS_TAG` | Optional: image version. `4` (default) follows every 4.x release, `latest` every release including new major versions, or a fixed version such as `4.0.0` | – |
 | `TZ` | Optional: time zone of the container, e.g. `Europe/Zurich` (default `UTC`). Affects logs and stored times; the web UI always shows times in your browser's time zone. | – |
 
 Shares inside `HOST_MEDIA_DIR` are available in the container as `/media/<folder>`. A share somewhere else (another volume) needs its own mount in a `docker-compose.override.yml` next to `docker-compose.yml` (Docker Compose reads it automatically; it's gitignored):
@@ -53,7 +53,13 @@ On first start the container creates `config.env` in its data volume, with two e
 
 ## 3. Open the web UI
 
-Open <http://127.0.0.1:7979>. Under **Settings**, check that each folder has a green ✓. Then click **Scan now**.
+Open <http://127.0.0.1:7979>. The first visit asks you to create the account: get the setup code with
+
+```bash
+docker compose logs encoding | grep "setup code"
+```
+
+and choose a user name and password (see [Signing in](Web-UI#signing-in)). Under **Settings**, check that each folder has a green ✓. Then click **Scan now**.
 
 ## 4. Queue files
 

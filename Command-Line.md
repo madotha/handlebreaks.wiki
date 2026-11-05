@@ -26,3 +26,13 @@ The numbers always refer to the list from the latest scan; they stay the same un
 **Docker:** prefix each command with `docker compose exec encoding`, e.g. `docker compose exec encoding python3 encoding.py status`. In [Setup C](Setup-C-Docker-and-Native-Encoding), run `encoding.py` only inside the container, with both compose files.
 
 **Careful:** `scan` and `queue` have real effects. A queued batch is picked up by the worker right away and starts encoding.
+
+## Web UI account
+
+```bash
+python3 webui.py --set-password             # new password for the account (asks twice); signs out every device
+python3 webui.py --set-password --user NAME # also rename it, or create the account without the setup code
+python3 webui.py --check-settings           # config.example.env keys without a settings field
+```
+
+`--set-password` also turns the password login back on if it was turned off. Without a terminal it reads the password from the first line of its input, e.g. `docker compose exec -T encoding python3 webui.py --set-password < pw.txt`. Natively run it with the web UI's Python (`.venv/bin/python3 webui.py …`); in Docker prefix it with `docker compose exec encoding` (Setup C: with both compose files).

@@ -57,6 +57,8 @@ python3 -m venv .venv
 .venv/bin/python3 webui.py           # http://127.0.0.1:7979, stop with Ctrl+C
 ```
 
+The first visit asks you to create the account with the setup code the command just printed (also in the file `.setup-code` in the install folder), see [Signing in](Web-UI#signing-in). Once the web UI runs as a background service (step 7), the code is in `logs/webui.log`.
+
 ## 7. Start the background services
 
 ```bash

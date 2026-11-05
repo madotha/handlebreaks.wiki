@@ -18,7 +18,9 @@ Everything Handlebreaks creates lives in the data folder: the program folder, `$
 | `cancelled.txt` | Entries removed from the run in progress (skipped by the worker, deleted when the run ends) |
 | `stop.txt`, `paused` | A stop request for the running encode, and the pause after **Stop all** (deleted by **Resume**) |
 | `.handbrake-cache.json` | HandBrakeCLI's encoders and built-in presets, read again when HandBrakeCLI changes |
-| `.secret_key` | Key for the web UI's session cookies, created once |
+| `.secret_key` | Key for the web UI's session cookies, created once. Deleting it signs out every browser |
+| `auth.json` | The web UI's account: user name and password hash (readable only by its owner). Include it in backups; without it the web UI asks for a new account |
+| `.setup-code` | The one-time code for creating the account; only exists until the account does |
 
 In the output folder:
 
