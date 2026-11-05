@@ -53,7 +53,14 @@ The account itself (user name, password hash) isn't in `config.env` but in `auth
 
 | Key | Meaning |
 |---|---|
-| `AUTH_PASSWORD_LOGIN` | `1` (default): sign in with user name and password. It stays on while it is the only sign-in method; the environment variable `AUTH_PASSWORD_LOGIN=1` and `webui.py --set-password` turn it back on whatever is set here. Settings → Login & security. |
+| `AUTH_PASSWORD_LOGIN` | `1` (default): sign in with user name and password; `0`: not, but only once [single sign-on](Web-UI#single-sign-on-oidc) has worked (until then it stays on). `webui.py --set-password` sets it back to `1`. Settings → Login & security. |
+| `AUTH_OIDC_ENABLED` | `1`: offer single sign-on with an OpenID Connect provider. `0` (default) = off. |
+| `AUTH_OIDC_NAME` | Provider name on the sign-in button ("Sign in with Pocket ID"). |
+| `AUTH_OIDC_ISSUER` | The provider's issuer URL, exactly as its `/.well-known/openid-configuration` names it; `https` (plain `http` only for a provider on the same machine). |
+| `AUTH_OIDC_CLIENT_ID`, `AUTH_OIDC_CLIENT_SECRET` | The client registered at the provider. The secret is write-only on the settings page and only kept for the issuer and client ID it was entered for; empty = public client (PKCE only). No `$`, quotes, backslashes or spaces in `config.env`; use the environment variable for other secrets. |
+| `AUTH_OIDC_SCOPES` | `openid profile email` (default). Add `groups` to use allowed groups with Pocket ID or Authelia. |
+| `AUTH_OIDC_ALLOWED_USERS`, `AUTH_OIDC_ALLOWED_GROUPS` | Who may sign in: user names, e-mail addresses or subject IDs (`*` = everyone the provider lets in), and groups from the `groups` claim, each separated by spaces. One of both is required. |
+| `AUTH_OIDC_REDIRECT_URL` | Only behind a reverse proxy that changes the address: the full public URL of `/login/oidc/callback`. Empty = taken from the page's address. |
 | `AUTH_SESSION_DAYS` | How long **Keep me signed in** lasts after the last visit, in days. `30` (default); `0` = always only until the browser closes. |
 
 ### Replacing originals
@@ -75,7 +82,7 @@ The account itself (user name, password hash) isn't in `config.env` but in `auth
 | `ENCODING_DATA_DIR` | the program folder (Docker: `/data`) | Where `config.env`, `encoding.db`, `queue/`, `logs/` etc. live |
 | `ENCODING_DB_FILE` | `$ENCODING_DATA_DIR/encoding.db` | Database file. It must be on a local disk, not on a network share. |
 | `WEB_HOST`, `WEB_PORT` | `127.0.0.1`, `7979` (Docker: `0.0.0.0` inside the container) | Address of the web UI; also `webui.py --host/--port` |
-| `AUTH_PASSWORD_LOGIN` | not set | `1` turns the password login on, whatever `config.env` says (the way back in if another sign-in method fails). In Docker, set it under `environment:` in a `docker-compose.override.yml`. |
+| `AUTH_PASSWORD_LOGIN`, `AUTH_OIDC_*` | not set | Override the login settings of the same name in `config.env` (the settings page then shows them locked). `AUTH_PASSWORD_LOGIN=1` turns the password login on whatever `config.env` says, `0` turns it off once single sign-on has worked. In Docker, set them under `environment:` in a `docker-compose.override.yml`, see [Single sign-on](Web-UI#single-sign-on-oidc). |
 | `WORKER_ENABLED` | not set | Docker only: overrides `WORKER_ENABLED` from `config.env` (set to `0` by `docker-compose.hybrid.yml`) |
 
 ## Docker: `.env`

@@ -8,7 +8,38 @@ Every page needs a login. There is one account, with a user name and password.
 - **Signing in:** with **Keep me signed in** (on by default) the browser stays signed in for 30 days after its last visit (`AUTH_SESSION_DAYS`); without it, until the browser closes. Pages you open while signed out bring you back to them after signing in, and a page left open after its login ended (signed out elsewhere, new password) goes to the sign-in page by itself.
 - **Settings → Login & security:** change the user name or password (both need the current password; a new password signs out every other device), **Sign out everywhere else**, **Sign out**. The person icon at the top right opens this page.
 - **Forgot the password?** On the machine running Handlebreaks: `python3 webui.py --set-password` in the install folder, or `docker compose exec encoding python3 webui.py --set-password` (Setup C: with `-f docker-compose.yml -f docker-compose.hybrid.yml`). It asks for a new password twice and signs out every device. See [Command line](Command-Line#web-ui-account).
-- Sign-in methods: the password login is the only one for now, so it can't be turned off. Single sign-on with OIDC (e.g. Pocket ID) is planned; once it is set up, the password login can be turned off under Settings → Login & security, and `AUTH_PASSWORD_LOGIN=1` as environment variable, or `--set-password`, turns it back on.
+- **Sign-in methods:** user name and password, and [single sign-on](#single-sign-on-oidc). The password login can only be turned off once single sign-on has worked, see below.
+
+### Single sign-on (OIDC)
+
+Sign in with an OpenID Connect provider you already run, such as Pocket ID, Authelia, Authentik or Keycloak. The sign-in page then shows **Sign in with …**.
+
+1. **Register Handlebreaks at the provider** as a client (Pocket ID: *OIDC Clients → Add*). The redirect (callback) URL is shown under Settings → Login & security, e.g. `https://handlebreaks.example.com/login/oidc/callback`. Behind a reverse proxy that changes the address, set **Redirect URL** (`AUTH_OIDC_REDIRECT_URL`) to the address the browser sees. Pocket ID can also limit the client to user groups.
+2. **Enter the provider** under Settings → Login & security → Single sign-on: tick it, the provider's name (for the button), the **issuer URL** (the provider's address exactly as its `/.well-known/openid-configuration` names it, `https` only), **client ID** and **client secret** (leave the secret empty for a public client). The secret is write-only, like the Plex token: the page only shows whether one is set.
+3. **Say who may sign in:** **Allowed users** (user names, e-mail addresses or subject IDs; `*` = everyone the provider lets sign in to this client) and/or **Allowed groups** (the `groups` claim; add the scope `groups` for Pocket ID and Authelia). Anyone else is refused, even with a valid account at the provider.
+4. **Test connection** checks that the provider answers, that it supports the code flow with PKCE, and that it accepts the client ID and secret. Then **Save**, sign out, and sign in once with the new button.
+
+**Turning the password login off:** once a sign-in with single sign-on has worked, **Sign in with user name and password** can be unticked (or `AUTH_PASSWORD_LOGIN=0` set). That signs out everyone signed in with the password. If single sign-on stops being set up (turned off, issuer or client changed, nobody allowed), the password login comes back by itself, so you can't lock yourself out. `AUTH_PASSWORD_LOGIN=1` as environment variable, or `python3 webui.py --set-password`, turns it on whatever the settings say. Changing the provider, the client or who may sign in ends the sessions made with single sign-on.
+
+**With environment variables instead:** every setting above also works as an environment variable of the same name, which wins over the page (the fields then show its value and can't be edited). In Docker, put them into a `docker-compose.override.yml` next to `docker-compose.yml`:
+
+```yaml
+services:
+  encoding:
+    environment:
+      AUTH_OIDC_ENABLED: "1"
+      AUTH_OIDC_NAME: "Pocket ID"
+      AUTH_OIDC_ISSUER: "https://id.example.com"
+      AUTH_OIDC_CLIENT_ID: "…"
+      AUTH_OIDC_CLIENT_SECRET: "…"
+      AUTH_OIDC_SCOPES: "openid profile email groups"
+      AUTH_OIDC_ALLOWED_GROUPS: "handlebreaks"
+      # AUTH_PASSWORD_LOGIN: "0"           # only single sign-on, once it has worked
+```
+
+then `docker compose up -d`. Keep that file private: it holds the secret.
+
+Signed in with single sign-on and no password account, Settings → Login & security can create one: a way in that doesn't depend on the provider.
 
 More in [Security](Security).
 

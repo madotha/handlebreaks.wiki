@@ -10,6 +10,10 @@
 | Codec and bitrate stay empty | Install ffmpeg (`brew install ffmpeg`), then scan again |
 | The web UI asks for a setup code | No account exists yet (new install, update to 4.0, or `auth.json` was deleted): the code is in the web UI's log (`docker compose logs encoding \| grep "setup code"`, natively `logs/webui.log`) and in `.setup-code` in the data folder. See [Signing in](Web-UI#signing-in) |
 | Forgot the password, or "Too many failed attempts" | Set a new one with `python3 webui.py --set-password` (Docker: `docker compose exec encoding python3 webui.py --set-password`). The wait after failed attempts ends by itself after at most 15 minutes, or when the web UI restarts |
+| Single sign-on: "may not use Handlebreaks" | The user isn't in **Allowed users** or **Allowed groups** (Settings → Login & security). For groups, the provider must send the `groups` claim: add the scope `groups` (Pocket ID, Authelia) and check the user's groups at the provider |
+| Single sign-on: the provider shows "invalid redirect URI" | Register exactly the redirect URL shown under Settings → Login & security at the provider; behind a reverse proxy, set **Redirect URL** to the address the browser sees |
+| Single sign-on: "certificate isn't trusted" or "can't be reached" | The machine running the web UI (in Docker: the container) must reach the issuer URL and trust its certificate; self-signed certificates aren't supported |
+| Single sign-on: "ID token has expired" or "issued in the future" | The clocks of the provider and the web UI's machine differ by more than 2 minutes |
 | Signed out on every device at once | Someone changed the password or used **Sign out everywhere else**, or `.secret_key` was deleted |
 | An encode failed | `logs/fail-<date>.log` contains HandBrake's log |
 | Docker: folders show ✗ in the settings | Paths in `.env` and Docker Desktop file sharing |
