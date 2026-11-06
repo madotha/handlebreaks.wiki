@@ -377,7 +377,7 @@ A request whose every item is rejected answers **422**; partly successful reques
 
 ### Kept originals: `originals:read` / `originals:write`
 - `GET /api/v1/originals` (`originals:read`): `{"items": [{"path": "<path inside .replaced/>", "size", "kept_since", "replaced_by": {…File…}|null, "warning": null|"missing"|"offline"|"unknown"|"plex", "saved_bytes"}]}`.
-- `POST /api/v1/originals/delete` `{"paths": [...], "force": false}` or `{"older_than_days": 30}`: deletes kept originals, held back like in the web UI when their replacement is missing or offline (unless `force`) or Plex hasn't confirmed it (always held back). Answers done/skipped lists with `freed_bytes`.
+- `POST /api/v1/originals/delete` `{"paths": [...], "force": false}` or `{"older_than_days": 30}`: deletes kept originals, held back like in the web UI when their replacement is missing or offline (unless `force`) or Plex hasn't confirmed it (always held back). Answers done/skipped lists with `freed_bytes`; with `older_than_days` `done` and `skipped` are counts.
 
 ### Safe retries (Idempotency-Key)
 - Write requests may send `Idempotency-Key: <client-chosen string, max 100 characters>`. The first response for a key is stored for 24 hours per token; a retry with the same key and the same body gets that stored response (with `Idempotent-Replayed: true`) instead of running again. The same key with a different body gets **422** `idempotency_key_reused`.
