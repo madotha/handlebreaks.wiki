@@ -13,6 +13,15 @@ The first matching rule wins:
 
 New files are marked as new in the list and in the Obsidian note, files whose last encode failed are marked as failed.
 
+## Progress
+
+While a scan of whole shares runs, the Status page's **Scan** panel, the top of the Files page and the **Scanning** pill in the header show how far it is (the pill links to the Scan panel). Scans started on the command line show there too. A scan has two main phases, each with its own percentage:
+
+1. **Listing files:** walking the shares and reading each file's size and date. The percentage compares against the number of files the last scan of those shares found, so a share's first scan only counts the files found so far. On a rescan of an unchanged library this is most of the time.
+2. **Reading files with ffprobe:** only new, changed and previously unreadable files (all files with **Full rescan**). Shows how many of them are read and, after a few seconds, the time left.
+
+At the end it saves the results. The Files page then offers a reload, since it still shows the data from before the scan; the Status page shows the scan's result. On phones a ring around the **Files** icon in the tab bar fills up while a scan runs. Rescanning a single file or folder (the round-arrow buttons) shows no percentage.
+
 ## Speed and resuming
 
 - The first scan reads every file with ffprobe; for a large library this takes a while (roughly 30–60 minutes for 70,000 files over the network). Later scans only read new or changed files (by size and modification time) and files ffprobe couldn't read last time, so a rescan of an unchanged library mostly costs walking the folders (about 2–3 minutes for 70,000 files over NFS).
