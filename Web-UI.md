@@ -1,4 +1,4 @@
-The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones (see [On a phone](#on-a-phone)) and can be [installed as an app](#install-it-as-an-app). Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does. It is tested in Chromium (Chrome, Edge), WebKit (Safari) and Firefox.
+The web UI runs at <http://127.0.0.1:7979> (in Docker always; natively when you installed it, see [Setup A, step 6](Setup-A-Native-macOS#6-install-the-web-ui-optional)). It works on desktop and on phones (see [On a phone](#on-a-phone)) and can be [installed as an app](#install-it-as-an-app). Light and dark mode follow your system; the button at the top right switches between system, light and dark (remembered by the browser). Hover over any icon button to see what it does. The ⓘ buttons next to page titles, section headings and settings explain them, with a link to the matching wiki page; on phones they open as a sheet from the bottom. It is tested in Chromium (Chrome, Edge), WebKit (Safari) and Firefox.
 
 ## Signing in
 
@@ -129,7 +129,7 @@ The originals that **Replace…** kept in `.replaced/`, with size, date and the 
 
 - The current encode is one line at the top (percentage, file, time left and a thin progress bar) that stays visible while you scroll. The arrow next to it opens the full panel with fps, the position in the queue and the Stop buttons.
 - The buttons for ticked entries (e.g. **Replace selected…**, **Dismiss selected**) appear in a bar at the bottom while something is ticked. The actions for the whole list (**Replace all finished…**, **Dismiss all shown**, **Dismiss older than…**, **Delete history data…**, **Remove all waiting**) are in the **More** menu next to **Select all shown**.
-- The explanation below each list shows two lines; **More** shows all of it.
+- The tab's explanation is the ⓘ next to **More**.
 
 ## Stats
 
@@ -154,7 +154,7 @@ The values from `config.env`, grouped by what they are for:
 | Interface | **Appearance**, **Notifications**, **Pages** | Theme, accent color, text size, density, contrast, animations and the date format; [notifications](#notifications); the Files page's default and date filters and how long the Status page's History shows entries. |
 | System | **About** | Version, how this install runs, HandBrakeCLI (here and on the worker), ffprobe, the data folder, settings file and database. |
 
-Each key is described in [Configuration](Configuration). Every setting shows its default; a dot marks one that differs from it, and **Reset to default** sets it back. **Save** is enabled once something changed; while there are unsaved changes a bar with **Save** and **Discard** stays at the bottom of the screen, and leaving the page asks first. Folder fields show for each path whether it exists while you type. Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell. On a phone, **Settings** opens a list of all pages.
+Each key is described in [Configuration](Configuration). The ⓘ next to a setting's label explains it and names its `config.env` key and default; a dot marks a setting that differs from its default, and **Reset to default** sets it back. **Save** is enabled once something changed; while there are unsaved changes a bar with **Save** and **Discard** stays at the bottom of the screen, and leaving the page asks first. Folder fields show for each path whether it exists while you type. Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell. On a phone, **Settings** opens a list of all pages.
 
 Under **Appearance**, a change shows right away while you choose, and **Discard** brings the saved look back. The theme there applies to every browser; the theme button at the top right changes it for one browser only, and the Appearance page then shows a note with **Follow this setting** to undo that.
 
