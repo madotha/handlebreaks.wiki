@@ -41,7 +41,8 @@ python3 webui.py --check-settings           # config.example.env keys without a 
 ## API tokens
 
 ```bash
-python3 webui.py --create-token NAME --scopes dashboard          # prints the token once (stdout); scopes: a set (dashboard, read) or names separated by commas
+python3 webui.py --create-token NAME --scopes dashboard          # prints the token once (stdout); scopes: a set (dashboard, read, automation) or names separated by commas
+python3 webui.py --create-token NAME --scopes replace:write,review:read --opt-in   # --opt-in confirms scopes that change the library
 python3 webui.py --create-token NAME --scopes status:read,queue:read --expires 30 --allow 192.168.1.20
 python3 webui.py --list-tokens                                   # id, state, name, scopes, expiry, last use
 python3 webui.py --revoke-token ID                               # or --revoke-token all

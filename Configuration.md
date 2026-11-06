@@ -44,7 +44,7 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | `UI_MOTION` | `system` (default: follow the system's reduce-motion setting) or `reduce`: no sliding bars, popup animations or spinners. |
 | `NOTIFY_SECONDS` | How long a [notification](Web-UI#notifications) stays before it hides itself, in seconds. `8` (default); `0` = until you close it. Settings → Notifications. |
 | `NOTIFY_ERRORS_STAY` | `1` (default): failed encodes, replaces and scans stay until you close them, whatever `NOTIFY_SECONDS` says. |
-| `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup`, `api` (API tokens about to expire) (default: all of them); `none` = no notifications. |
+| `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup`, `api` (API tokens about to expire, changes made through the API) (default: all of them); `none` = no notifications. |
 | `HISTORY_KEEP_DAYS` | How many days the Status page's History shows results and finished replaces. Older entries are only hidden, nothing is deleted. `30` (default); `0` = always show. |
 
 ### Login

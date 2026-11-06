@@ -14,9 +14,9 @@
 The [API](API) only answers requests with a token; the web UI's session is never accepted there, so websites can't use your browser against it.
 
 - Tokens are created in Settings → API (with your password, and the two-factor code if it's on, or a fresh single sign-on) or on the command line, and shown once. Only a SHA-256 hash is stored, in `api-tokens.json` (readable only by its owner).
-- Each token has scopes (read-only in version 1) and expires after 90 days by default; it can be limited to certain addresses and revoked at once. Settings → API shows when and from where each token was last used, and a notification warns 7 days before one expires.
+- Each token has scopes (reading, changing, and two opt-in scopes that change the library, which need an extra confirmation) and expires after 90 days by default; it can be limited to certain addresses and revoked at once. Settings → API shows when and from where each token was last used, and a notification warns 7 days before one expires.
 - No scope reaches tokens, the account, settings or secrets; responses never contain the Plex token, the OIDC secret, password hashes or share paths.
-- Failed authentication is slowed down per address; each token may make 120 requests per minute.
+- Failed authentication is slowed down per address; each token may make 120 reads and 20 changes per minute. Every change is listed on Settings → API → Activity and raises a notification naming the token. Changes go through the same checks as the web UI: only files from the inventory, no paths outside the shares, replaces never overwrite and keep the original by default.
 - Over plain `http` a token crosses the network unencrypted, like the password. Keep the API on the machine's or Docker's network, or use https.
 - `API_ENABLED=0` switches the API off completely.
 

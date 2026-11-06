@@ -1,4 +1,4 @@
-Handlebreaks has a JSON API for other programs: dashboards such as [Homepage](https://gethomepage.dev), scripts, or your own tools. Version 1 (Handlebreaks 4.2) reads: the current encode, queue, library, encodes awaiting review, history, presets, statistics, notifications, failure logs and system information. Queueing, scanning and other changes come in later versions.
+Handlebreaks has a JSON API for other programs: dashboards such as [Homepage](https://gethomepage.dev), scripts, or your own tools. It reads the current encode, queue, library, encodes awaiting review, history, presets, statistics, notifications, failure logs and system information (since 4.2), and changes things (since 4.4): queue, reorder and remove files, stop and resume encoding, start scans, delete encodes, hide history entries, and with two opt-in scopes replace originals and delete kept originals.
 
 Nothing works without a **token**, and a token can only do what its **scopes** allow.
 
@@ -59,8 +59,14 @@ Homepage calls the API from its own server, so the token never reaches a browser
 | `events:read` | The notification feed |
 | `system:read` | Versions, HandBrakeCLI, free space in the output folder (no paths or settings) |
 | `logs:read` | HandBrake's logs of failed encodes |
+| `originals:read` | The originals **Replace…** kept |
+| `queue:write` | Queue files and folders, remove, reorder, queue failed files again, stop and resume encoding |
+| `library:scan` | Start scans of everything, a share or a folder |
+| `review:write` | Delete finished encodes (optionally queue them again), hide History entries |
+| `replace:write` | **Opt-in.** Replace originals in the library with their encodes, cancel waiting replaces |
+| `originals:write` | **Opt-in.** Delete kept originals permanently |
 
-Ready-made sets in the token form: **Dashboard (read-only)** = `status:read queue:read review:read stats:read system:read`; **Read everything** = every scope above. No scope reaches tokens, the account, settings or secrets (Plex token, OIDC secret, passwords).
+Ready-made sets in the token form: **Dashboard (read-only)** = `status:read queue:read review:read stats:read system:read`; **Read everything** = every `:read` scope except `originals:read`; **Automation** = *Read everything* plus `queue:write library:scan review:write`. The two **opt-in** scopes are in no set: ticking one shows a warning and needs an extra confirmation (on the command line: `--opt-in`), and the token list marks such tokens. A `:write` scope doesn't include its `:read` scope. No scope reaches tokens, the account, settings or secrets (Plex token, OIDC secret, passwords).
 
 ## Tokens
 
@@ -333,6 +339,54 @@ The notification feed (the same events as the web UI's popups, kept 7 days).
 ```
 - `mode`: `native`, `docker`, `docker-ui-native-worker`. No paths, no settings values, no environment variables.
 
+## Endpoints for changes
+
+All write endpoints: `POST` with a JSON body, `Idempotency-Key` supported (1.6), each successful call raises an `api_write` event naming the token, the action and the number of files ("API (Homepage): 3 files queued"), in the notification group `api`.
+
+Answers of bulk operations always list what happened per file, so nothing fails silently:
+```json
+{"done": ["share2/…S02E01.mkv"], "skipped": [{"key": "share2/…S02E02.mkv", "reason": "already_queued"}],
+ "rejected": [{"key": "share9/x.mkv", "reason": "unknown_key"}]}
+```
+A request whose every item is rejected answers **422**; partly successful requests answer **200** with the lists.
+
+### Queue: `queue:write`
+- `POST /api/v1/queue` `{"keys": [...], "folders": [...], "filters": {…as 5.7…}, "preset": "id"|null}`. Folders are expanded with the filters, like ticking a folder on the Files page (only files that could be queued: status `offer`, or `skipped`/`bad` when named explicitly by key). `preset` overrides the share's preset for these files; an unknown preset is 422. Skipped reasons: `already_queued`, `encoding`, `already_optimized`, `awaiting_review`, `replace_pending`. Written as one batch through `write_batch()`, the function the web UI and the command line use.
+- `POST /api/v1/queue/remove` `{"keys": [...]}` or `{"all": true}`: waiting entries only (the current encode is stopped with 6.2).
+- `POST /api/v1/queue/move` `{"keys": [...], "op": "top"|"bottom"|"up"|"down"}` or `{"keys": [...], "before": "<key>"}`. Only waiting entries; answers the new order (positions).
+- `POST /api/v1/queue/retry` `{"keys": [...]}` or `{"failed": true}`: queue files again whose last result is FAIL or STOPPED (with the preset of their last batch, like **Queue again**).
+
+### Encoding control: `queue:write`
+- `POST /api/v1/encoding/stop` `{"mode": "skip"|"all", "key": "<the current key>"}`: `skip` stops the current file and continues with the next; `all` stops and pauses (the rest goes back to the queue). `key` must match the file being encoded (409 `not_current` otherwise), so a delayed request never stops the wrong file. 409 `not_stoppable` with a worker older than the stop support.
+- `POST /api/v1/encoding/resume` `{}`: ends the pause after **Stop all**.
+
+### Scans: `library:scan`
+- `POST /api/v1/scans` `{"share": 2}` or `{"path": "share2/Northwind Station (2018)"}` or `{}` (everything); optional `"force": true` (read every file with ffprobe again). Answers **202** `{"scan": {"running": true, "label": "…", "started": "…"}}`; progress via `GET /api/v1/status` (`scan`). 409 `scan_running` while one runs; 409 `share_offline` for an unreachable share.
+
+### Review: `review:write`
+- `POST /api/v1/encodes/delete` `{"keys": [...], "requeue": false, "preset": null}`: deletes the finished encodes in the output folder; with `requeue` the files are queued again (with `preset`, `null` = the share's). Skipped: `replace_pending`, `queued`, `no_encode`.
+- `POST /api/v1/history/dismiss` `{"keys": [...]}` or `{"older_than_days": 30}` or `{"all": true, "status": "FAIL"|null}`: hides History entries (nothing on disk changes), like the Status page.
+
+## Endpoints that change the library (opt-in scopes)
+
+### Replace: `replace:write`
+- `POST /api/v1/replace` `{"items": [{"key": "…", "new_name": "…"|null, "keep_original": true}]}`: like **Replace…** in the web UI. `new_name: null` = the name Handlebreaks suggests (`suggest_name()`); `keep_original` defaults to the `KEEP_ORIGINALS` setting. Validated completely before any job is created (unknown key, no finished encode, replace pending, invalid or duplicate name, name exists): if anything is invalid, nothing is started (422 with `details.items`). Answers **202** with the job ids; the worker carries them out (`replace/` job files, as today), the web UI tells Plex.
+- `GET /api/v1/replace/progress`: the progress bar's data (`waiting`, `moving`, `checking`, `done`, `failed`, `cancelled` with the jobs), scope `review:read`.
+- `DELETE /api/v1/replace/{id}`: cancels a job the worker hasn't started; 409 `already_started` otherwise.
+- `GET /api/v1/replace/suggest?key=`: the suggested name (scope `review:read`).
+
+### Kept originals: `originals:read` / `originals:write`
+- `GET /api/v1/originals` (`originals:read`): `{"items": [{"path": "<path inside .replaced/>", "size", "kept_since", "replaced_by": {…File…}|null, "warning": null|"missing"|"offline"|"unknown"|"plex", "saved_bytes"}]}`.
+- `POST /api/v1/originals/delete` `{"paths": [...], "force": false}` or `{"older_than_days": 30}`: deletes kept originals, held back like in the web UI when their replacement is missing or offline (unless `force`) or Plex hasn't confirmed it (always held back). Answers done/skipped lists with `freed_bytes`.
+
+### Safe retries (Idempotency-Key)
+- Write requests may send `Idempotency-Key: <client-chosen string, max 100 characters>`. The first response for a key is stored for 24 hours per token; a retry with the same key and the same body gets that stored response (with `Idempotent-Replayed: true`) instead of running again. The same key with a different body gets **422** `idempotency_key_reused`.
+- The write endpoints are also safe to repeat without a key: queueing an already queued file answers it as `skipped` (`reason: already_queued`), deleting an already deleted encode as `skipped` (`reason: not_found`); nothing happens twice.
+
+### Activity
+
+Settings → API → **Activity** lists the newest API requests (kept 7 days, at most 500): time, token, address, request, answer, and for changes what was done. Filters: one token (the **Activity** link in the token list), failed only, changes only. Failed attempts show the address and, if one was sent, the token id, so a misconfigured program or someone guessing shows up. Every change also raises a notification ("API (Automation): 3 files queued", group `api`).
+
 ## Troubleshooting
 
 | Answer | Check |
@@ -341,6 +395,8 @@ The notification feed (the same events as the web UI's popups, kept 7 days).
 | 403 `missing_scope` | `details.scope` names the scope the token lacks; create a token with it (scopes can't be added to an existing token) |
 | 403 `address_not_allowed` | The token is limited to other addresses. The token list shows the address it was last used from; behind a reverse proxy set `API_TRUSTED_PROXIES` |
 | 404 for everything | `API_ENABLED` is 0 (Settings → API), or the URL lacks `/api/v1/` |
+| 409 `conflict` | `details.reason` says why: `scan_running`, `share_offline`, `not_current` (stop: the key isn't the file being encoded), `not_waiting`, `already_started` (replace) |
+| 415 / 422 | Write requests must be JSON objects; `details.fields` or `details.items` name the problems |
 | 429 `rate_limited` | Wait `Retry-After` seconds; a dashboard needs at most one call every few seconds |
 
 See also [Security](Security#api).
