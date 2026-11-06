@@ -15,4 +15,4 @@ SHARE_2_PRESET="anime-x265-10bit"                 # a preset id, see Presets
 - **Scanning a single share:** see [Scanning](Scanning#single-shares-files-and-folders). The Files page lists shares that haven't been scanned yet.
 - All shares must be reachable for a scan and for the worker to start, so a disconnected share never makes files disappear from the list. See [Restarts and offline shares](Restarts-and-Offline-Shares).
 - Finished files from all shares land in the same output folder. Two files with the same name from different shares can't both be there: the second one is logged as `EXISTS`.
-- **Docker:** shares inside `HOST_MEDIA_DIR` are `/media/<folder>` in the container; a share on another volume needs its own mount, see [Setup B, step 1](Setup-B-Docker#1-get-the-code-and-configure-the-paths).
+- **Docker:** shares inside `HOST_MEDIA_DIR` are `/media/<folder>` in the container; a share on another volume needs its own mount, see [Setup B, step 1](Setup-B-Docker#1-get-the-two-files-and-configure-the-paths).

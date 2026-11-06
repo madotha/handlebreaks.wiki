@@ -94,7 +94,7 @@ The account itself (user name, password hash) isn't in `config.env` but in `auth
 
 ## Docker: `.env`
 
-The folders Docker mounts into the container, the web UI's port and address, and the time zone are set in `.env` next to `docker-compose.yml`. See [Setup B, step 1](Setup-B-Docker#1-get-the-code-and-configure-the-paths); Setup C also sets `HOST_APP_DIR`, the native install folder.
+The folders Docker mounts into the container, the web UI's port and address, and the time zone are set in `.env` next to `docker-compose.yml`. See [Setup B, step 1](Setup-B-Docker#1-get-the-two-files-and-configure-the-paths); Setup C also sets `HOST_APP_DIR`, the native install folder.
 
 ## Built into the code
 
