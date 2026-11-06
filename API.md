@@ -231,11 +231,12 @@ One flat object for dashboards (Homepage's `customapi` widget maps fields by dot
 ### `GET /api/v1/queue`: `queue:read`
 Parameters: `state` (`waiting`, `encoding`, `removed`; default all three), `q` (words in the key), `limit`, `cursor`, `sort` (`order` = default, `file`, `codec`, `resolution`, `bitrate`, `preset`, `state`), `dir`.
 ```json
-{"items": [{"position": 3, "state": "encoding", "run": true, "file": {…File…}, "preset": {…}|null},
-           {"position": 4, "state": "waiting", "run": true, "file": {…}, "preset": null}],
+{"items": [{"position": 3, "state": "encoding", "run": true, "file": {…File…}, "preset": {…}|null,
+            "effective_preset": {"id": "1080p-x265", "name": "1080p x265 (Ger/Eng) RF20", "source": "chosen"|"share"|"default"}},
+           {"position": 4, "state": "waiting", "run": true, "file": {…}, "preset": null, "effective_preset": {…}}],
  "total": 12, "next": null}
 ```
-- `position` = the worker's order; `run` = part of the current worker run (false: starts with the next run).
+- `position` = the worker's order; `run` = part of the current worker run (false: starts with the next run). `preset` is the preset chosen when queueing (`null` = the share's); `effective_preset` is the one that applies: the chosen one, the share's own, or the default preset for shares without one (since 4.4.1).
 
 ### `GET /api/v1/shares`: `library:read`
 ```json
