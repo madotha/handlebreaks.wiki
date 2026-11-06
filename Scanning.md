@@ -17,6 +17,8 @@ New files are marked as new in the list and in the Obsidian note, files whose la
 
 While a scan of whole shares runs, the Status page's **Scan** panel, the top of the Files page and the **Scanning** pill in the header show how far it is (the pill links to the Scan panel). Scans started on the command line show there too. A scan has two main phases, each with its own percentage:
 
+![The Scan panel on the Status page during a scan](images/scan-progress.png)
+
 1. **Listing files:** walking the shares and reading each file's size and date. The percentage compares against the number of files the last scan of those shares found, so a share's first scan only counts the files found so far. On a rescan of an unchanged library this is most of the time.
 2. **Reading files with ffprobe:** only new, changed and previously unreadable files (all files with **Full rescan**). Shows how many of them are read and, after a few seconds, the time left.
 

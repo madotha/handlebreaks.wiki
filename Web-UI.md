@@ -63,6 +63,8 @@ More in [Security](Security).
 
 All scanned videos as a folder tree with codec, resolution, bitrate, duration, size and status.
 
+![The Files page: filters on the left, the Movies folder opened](images/web-ui-files.png)
+
 - **Browsing:** folders load their content when opened, and only when you click them; every page load starts with all folders collapsed. **Collapse all** closes every open folder. Long lists show 100 subfolders (**Show more folders**) and 200 files (**Show more**) at a time, so the page stays fast with tens of thousands of files.
 - **Colors:** codecs are color coded, green for optimized codecs (H.265, AV1, H.266), orange for all others. Every folder shows how many of its files are already optimized, with a green/orange bar and a percentage badge (green when the whole folder is optimized). Totals and the optimized share are at the top.
 - **Sorting:** with the **Sort by** buttons at the top of the list (they stay visible while scrolling) or the column headers of an opened folder: file name, codec, resolution, bitrate, duration, size, date added, status. Each click cycles ascending, descending, off (default order by name). Folders follow the sort for size (folder size) and status (optimized share), otherwise they stay sorted by name; files without a value (not probed) come last.
@@ -92,9 +94,13 @@ On a phone the page is laid out to show as many folders and files as possible:
 - The bar with the selected count, **Preset**, **Queue for encoding** and **Replace selected…** appears above the tab bar as soon as something is ticked.
 - While you scroll through an open folder, the path of the open folders (e.g. **Shows › Northwind Station (2018) › Season 02**) stays below the header. Tap a folder in it to close that folder and jump back to it.
 
+<img src="images/web-ui-files-phone.png" width="300" alt="The Files page on a phone, with a season opened">
+
 ## Status
 
 The current encode with progress, fps and time left, and four tabs with live counts. Progress and counts update live every 3 seconds without reloading; the lists show 100 entries at a time and reload when the next file starts, when the open tab's count changes (e.g. an encode finished), when a replace moves on (e.g. Plex confirmed it) or on **Refresh**, so they stay fast with thousands of entries. Every row in every tab can be ticked (on phones, **Select all shown** above the list ticks them all), and lists sort by clicking a column header (on phones with the **Sort by** buttons): ascending → descending → off, remembered across pages and reloads. Every tab has a **search** box (words of the file name or folder). After ticking all entries shown, **Select all N matching** selects every entry of the tab, also the ones not loaded yet. The table header stays visible while you scroll. Column widths can be changed by dragging the edge of a column header (or with ←/→ when the edge has keyboard focus); each column keeps a minimum width, and a double-click on an edge or **Reset widths** in the **Columns** menu goes back to automatic widths. The **Columns** menu (next to the search box) hides columns you don't need; the file name always stays. Widths and columns are remembered per tab in your browser. The page also shows the [progress of a running scan](Scanning#progress) and when the next [automatic scan](Scanning#automatic-rescan) is due, and at the top the [progress of ongoing replaces](Replacing-Originals#progress).
+
+![The Status page: the current encode and the Awaiting review tab](images/web-ui-status.png)
 
 **Stopping:** while a file encodes, **Stop, continue with next** ends it and goes on with the queue, and **Stop all** ends it and pauses the queue until **Resume**. Both delete the partly encoded file; the file is offered again.
 
@@ -137,6 +143,8 @@ At the top, a **fun fact** about your library, a different one on every visit: h
 
 Key figures (optimized share, size still to optimize, median bitrates) and charts of the distribution by codec (count and storage), bitrate, file size, resolution, library folder and status. Every chart has a table view, and hovering a bar shows its values.
 
+![The Stats page: a fun fact, key figures and charts](images/web-ui-stats.png)
+
 ## Presets
 
 Create, edit, import, export and delete HandBrake presets. See [Presets](Presets).
@@ -144,6 +152,8 @@ Create, edit, import, export and delete HandBrake presets. See [Presets](Presets
 ## Settings
 
 The values from `config.env`, grouped by what they are for:
+
+![Settings → Replace, with the ⓘ of a field open](images/web-ui-settings.png)
 
 | Group | Page | What it holds |
 |---|---|---|
