@@ -77,6 +77,13 @@ The account itself (user name, password hash) isn't in `config.env` but in `auth
 | `KEEP_ORIGINALS` | Default of **Keep the original** in the Replace dialogs: `1` (default) moves the original to `<output folder>/.replaced/`, `0` deletes it right after the replace. Each replace can still change it. |
 | `KEEP_ORIGINALS_DAYS` | After how many days the originals that **Replace…** kept in `<output folder>/.replaced/` are deleted permanently (checked hourly while the web UI runs; `python3 encoding.py purge-originals [days]` does it on demand). `0` (default) = never. Originals whose replacement is missing, can't be checked or isn't confirmed by Plex are kept. See Status → Kept originals. |
 | `RENAME_CODEC_TAGS` | Tag per codec for the name suggested by **Replace…**, as `codec=tag` pairs. Empty = `hevc=x265 av1=AV1 vvc=VVC h264=x264`. |
+| `RENAME_LANGUAGES` | `1` = set the language tag of the suggested name from the encode's audio tracks and show **Fix language tags…** on the Files page; `0` (default) = keep the original's language words. See [Replacing originals](Replacing-Originals#language-tag). |
+| `RENAME_LANG_MAIN` | Main language as an ISO 639-2 code, default `ger` (`deu` is the same). |
+| `RENAME_LANG_MULTI` | Tag for audio in the main language plus another language, default `german.dl`. |
+| `RENAME_LANG_ONLY` | Tag for audio in the main language only, default `german`. |
+| `RENAME_LANG_OTHER` | Without audio in the main language: `none` (default) = no tag, `original` = the first audio track's language, e.g. `norwegian`. |
+| `RENAME_LANG_SUBS` | Added when only the subtitles are in the main language, e.g. `subbed`; empty (default) = nothing. |
+| `RENAME_LANG_TOKENS` | The language words to replace, separated by spaces; empty (default) = the built-in list. |
 | `RENAME_QUALITY` | `1` (default) adds the encode's quality after the release group in the suggested name: `.rf20` for constant quality, `.avg2000` for average bitrate. `0` = off. |
 | `RENAME_GROUP` | Optional: your release group, replacing the original one after the codec tag in the suggested name (e.g. `donm`). Empty = keep it. |
 | `PLEX_URL`, `PLEX_TOKEN` | Optional: Plex server address(es) and token, so Plex is refreshed and checked after **Replace…**. See [Connecting Plex](Replacing-Originals#connecting-plex). Both are set under Settings → Plex. The token is write-only there: the page only shows whether one is set and never sends it to the browser, and a URL that names another server needs the token again. |

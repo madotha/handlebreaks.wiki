@@ -6,7 +6,29 @@ Finished encodes wait in the output folder for your review. When you're happy wi
 
 1. **Choose the file name.** It's pre-filled with a suggestion: the original name with its codec tag (`h264`, `x264`, `H.264`, `AVC`, `XviD` …) changed to the encode's codec, e.g. `…WEB.h264-NTB.mkv` → `…WEB.x265-NTB.mkv`. Names without a codec tag get it before the release group (`…WEBRip-LAMA` → `…WEBRip.x265-LAMA`); others keep their name. With `RENAME_GROUP` set, the release group is replaced with yours, and the quality of the preset the file was encoded with follows it (`…x265-donm.rf20.mkv`, or `…x265-donm.avg2000.mkv` for an average bitrate preset; `RENAME_QUALITY=0` turns that off). The tag per codec is set with `RENAME_CODEC_TAGS`. The extension follows the encoded container (e.g. `.mp4` → `.mkv`). Edit the name as you like; with the same name Plex analyzes the item again, with a new name it scans the folder.
 2. **Keep or delete the original.** Keeping moves it to `<output folder>/.replaced/` (same folder structure as in the share). The option is on by default; `KEEP_ORIGINALS=0` (Settings → Replace) turns it off by default.
-3. **Move and replace:** the encode is moved into the original's folder under the chosen name, and the original is moved away or deleted. A [progress bar](#progress) shows how it goes. The replace is a job on the server: it finishes even if you reload or leave the page (the file shows **Replacing…** until then), and the web UI checks the folder afterwards on its own, so the list shows the new file either way.
+3. **Move and replace:** the encode is moved into the original's folder under the chosen name, and the original is moved away or deleted. A [progress bar](#progress) shows how it goes. The replace is a job on the server: it finishes even if you reload or leave the page (the file shows **Replacing…** until then), and the web UI checks the folder afterwards on its own, so the list shows the new file either way. Subtitle files named after the original (`Movie.srt`, `Movie.de.forced.srt`, `.ass`, `.sub`/`.idx`, `.vtt` …) get the new name too (since version 4.6), so they still belong to the video; one whose new name is already taken stays as it is, and the result says so.
+
+## Language tag
+
+Optional, off by default: **Settings → Replace → Language tag**. With it on, the suggested name gets a language tag that matches the encode's audio tracks. Release names often say `german.dl` without a German track, or `german.subbed` for German subtitles only, and Sonarr and Radarr judge a re-encoded file's languages by its name alone.
+
+- **The rules:**
+  - Main language plus another language → `german.dl`.
+  - Main language only → `german`.
+  - No audio in the main language → no tag, or the first track's language, e.g. `norwegian`.
+  - Subtitles never make a file German. An optional extra tag (e.g. `subbed`) marks files whose only main-language tracks are subtitles.
+- **Configurable:** the main language (`ger`; `deu` means the same) and every tag. The words that count as language words have a built-in list (`german`, `dl`, `dubbed`, `subbed`, `engsub`, `geresp`, `multi`, `english` …) that you can replace.
+- **What changes:** the original's language words are removed and the tag goes in their place, or before the resolution or source (`1080p`, `WEB`). Only the part after the episode number or year and before the codec tag is touched, so a title like *The German Doctor* stays. Names without an episode number or year only lose language words right before the resolution or source. The tag takes the case of the old words (`GERMAN.DL`).
+- **Not counted:** commentary and audio description tracks. If no audio track has a language, the name stays as it is.
+- The Replace dialogs show the audio languages under the name, e.g. "Audio: German, English".
+
+### Fixing files already in the library
+
+**Fix language tags…** on the Files page (shown only with the language tag on) checks the ticked files and folders. It reads their audio tracks from the library and lists the files whose name has a different tag, with the corrected name, which you can still edit. **Rename** has the worker rename them, subtitle files included. Plex rescans their folders like after a replace, and **History** shows them as "Renamed".
+
+- Up to 1,000 files are checked per run and up to 500 renamed; run it again for the rest.
+- Left out: files in the queue, files being replaced and files with an encode awaiting review, since they're matched by name.
+- Sonarr and Radarr see the new name at their next rescan of the series or movie.
 
 ## Cancelling a replace
 
