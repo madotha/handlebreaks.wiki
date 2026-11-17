@@ -18,7 +18,7 @@ python3 encoding.py status                  # current progress
 python3 encoding.py purge-originals [days]  # delete kept originals older than N days (default KEEP_ORIGINALS_DAYS)
 python3 encoding.py preset-check            # what the encoding HandBrakeCLI supports of each preset
 python3 encoding.py version
-zsh status.sh                               # live view, Ctrl+C ends only the view
+zsh status.sh                               # live view (one bar per pass for 2-pass encodes), Ctrl+C ends only the view
 ```
 
 The numbers always refer to the list from the latest scan; they stay the same until the next scan. Skips are stored by full path, so a renamed file appears again.
