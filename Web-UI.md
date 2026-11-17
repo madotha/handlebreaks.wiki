@@ -106,11 +106,11 @@ The current encode with progress, fps and time left, and four tabs with live cou
 
 ### Queue
 
-Encoding, waiting and removed entries with their codec, resolution, bitrate and preset.
+Encoding and waiting entries in the order the worker encodes them, with their codec, resolution, bitrate and preset. Removed entries are hidden; while there are any, choose **Removed (N)** in the list filter to see them.
 
 - **Reorder** waiting entries: drag the handle of a row, use the up/down arrows, or **Move to top** / **Move to bottom** for the ticked rows (not while a column sort is on).
 - **Remove** entries: **Remove selected**, **Remove all waiting**.
-- A divider marks where the **next run** starts. Entries of the run in progress stay where they are; moving one of them puts it and everything after it into a new batch, which a new worker run starts when the current run is finished (the old places show "Removed" and are skipped). Presets chosen when queueing are kept.
+- A divider marks where the **next run** starts. Entries of the run in progress stay where they are; moving one of them puts it and everything after it into a new batch, which a new worker run starts when the current run is finished. The list only shows the new places. Presets chosen when queueing are kept.
 
 ### Awaiting review
 
