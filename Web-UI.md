@@ -102,7 +102,7 @@ The current encode with progress, fps and time left, and four tabs with live cou
 
 ![The Status page: the current encode and the Awaiting review tab](images/web-ui-status.png)
 
-**Stopping:** while a file encodes, **Stop, continue with next** ends it and goes on with the queue, and **Stop all** ends it and pauses the queue until **Resume**. Both delete the partly encoded file; the file is offered again.
+**Stopping:** while a file encodes, **Stop, continue with next** ends it and goes on with the queue, and **Stop all** ends it and pauses the queue until **Resume**. The pause holds back the files that were left in the queue, and anything queued after them; the bar shows how many. If no files were left, or once you remove the held-back ones, there is no pause, and files you queue start right away. Both delete the partly encoded file; the file is offered again.
 
 ### Queue
 
