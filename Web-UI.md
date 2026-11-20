@@ -161,12 +161,23 @@ The values from `config.env`, grouped by what they are for:
 | Encoding | **Encoding** | The default preset (with the preset each share uses), the output folder, and in Docker whether the container encodes. |
 | Review & replace | **Replace** | The name **Replace…** suggests (codec tags, your release group, the quality), with an example that follows what you type; whether originals are kept and when kept ones are deleted ([Replacing originals](Replacing-Originals)). |
 | Integrations | **Plex**, **Obsidian** | The Plex connection with **Test connection** ([Connecting Plex](Replacing-Originals#connecting-plex)); the notes folder. |
-| Interface | **Appearance**, **Notifications**, **Pages** | Theme, accent color, text size, density, contrast, animations and the date format; [notifications](#notifications); the Files page's default and date filters and how long the Status page's History shows entries. |
+| Interface | **Appearance**, **Notifications**, **Pages** | Theme, mode (light or dark), accent color, text size, density, contrast, animations and the date format; [notifications](#notifications); the Files page's default and date filters and how long the Status page's History shows entries. |
 | System | **About** | Version, how this install runs, HandBrakeCLI (here and on the worker), ffprobe, the data folder, settings file and database. |
 
 Each key is described in [Configuration](Configuration). The ⓘ next to a setting's label explains it and names its `config.env` key and default; a dot marks a setting that differs from its default, and **Reset to default** sets it back. **Save** is enabled once something changed; while there are unsaved changes a bar with **Save** and **Discard** stays at the bottom of the screen, and leaving the page asks first. Folder fields show for each path whether it exists while you type. Values may use `$HOME`, but no other `$`, quotes or backslashes, because `config.env` is read by the shell. On a phone, **Settings** opens a list of all pages.
 
-Under **Appearance**, a change shows right away while you choose, and **Discard** brings the saved look back. The theme there applies to every browser; the theme button at the top right changes it for one browser only, and the Appearance page then shows a note with **Follow this setting** to undo that.
+Under **Appearance**, a change shows right away while you choose, and **Discard** brings the saved look back. The mode there (light, dark or following the system) applies to every browser; the button at the top right changes it for one browser only, and the Appearance page then shows a note with **Follow this setting** to undo that.
+
+**Themes:** besides **Modern** (the standard look, light or dark, in your accent color) there are two retro themes, each shown as a small preview in the picker:
+
+- **Retro**, inspired by Windows ME: grey 3D buttons and frames, navy title bars, classic scroll bars with arrow buttons, segmented progress bars and framed chart bars.
+- **Millennium**, inspired by Windows XP: a blue title bar, soft rounded buttons with an orange glow, blue task-pane headers, green block progress bars and blue scroll bars.
+
+Both are light only and use their own colors, so **Mode** and **Accent color** are hidden while one of them is shown. **Use the chosen theme in this browser only** keeps the theme ticked in the picker for the browser you're using, e.g. Modern on the phone and Retro on the desktop; **Follow this setting** undoes it. Firefox draws the scroll bars only in the theme's colors, without the arrow buttons. The themes use Tahoma (and Trebuchet MS for titles) where it's installed, otherwise a similar system font.
+
+![The Retro theme](images/web-ui-theme-retro.png)
+
+![The Millennium theme](images/web-ui-theme-millennium.png)
 
 Under **Pages**, **Files page**:
 - **Default filters:** the codecs, statuses and date filter the Files page starts with. Nothing ticked shows all files. They apply to everyone using the web UI.
