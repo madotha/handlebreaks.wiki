@@ -66,7 +66,7 @@ All scanned videos as a folder tree with codec, resolution, bitrate, duration, s
 ![The Files page: filters on the left, the Movies folder opened](images/web-ui-files.png)
 
 - **Browsing:** folders load their content when opened, and only when you click them; every page load starts with all folders collapsed. **Collapse all** closes every open folder. Long lists show 100 subfolders (**Show more folders**) and 200 files (**Show more**) at a time, so the page stays fast with tens of thousands of files.
-- **Colors:** codecs are color coded, green for optimized codecs (H.265, AV1, H.266), orange for all others. Every folder shows how many of its files are already optimized, with a green/orange bar and a percentage badge (green when the whole folder is optimized). Totals and the optimized share are at the top.
+- **Colors:** codecs are color coded, green for optimized codecs (H.265, AV1, H.266), orange for all others. Every folder shows how many of its files are already optimized, with a green/orange bar and a percentage badge (green when the whole folder is optimized). Totals, the optimized share and the free space are at the top.
 - **Sorting:** with the **Sort by** buttons at the top of the list (they stay visible while scrolling) or the column headers of an opened folder: file name, codec, resolution, bitrate, duration, size, date added, status. Each click cycles ascending, descending, off (default order by name). Folders follow the sort for size (folder size) and status (optimized share), otherwise they stay sorted by name; files without a value (not probed) come last.
 - **Filters:** the panel left of the list (on phones, the **Filters** button opens it from the side). Every choice shows how many files it would give with the other filters, and applies with one click (on phones with **Show files**):
   - **Codec:** "Optimized codecs", "Other codecs", "Not probed", and under **Single codecs** each codec found. Several can be ticked; a file matches any of them.
@@ -86,7 +86,7 @@ All scanned videos as a folder tree with codec, resolution, bitrate, duration, s
 
 On a phone the page is laid out to show as many folders and files as possible:
 
-- The totals are one line at the top instead of four cards.
+- The totals are one line at the top instead of the cards.
 - **Folders** take two lines: name and size, then the optimized bar, percentage and folder counts. The round-arrow button shows once a folder is open.
 - **Files** take two lines: the name, then codec, resolution, bitrate, size and status. The status always stays on that line; if the values don't fit, they continue below each other next to it. Long names are shortened there: codecs ("HEVC", "AVC", "MPEG-4") and statuses ("To review", "Filtered", "Baseline"). **Already optimized** isn't repeated when the green codec badge says it. Files with an encode show Replace and the bin next to the name, and the bitrate before → after the encode.
 - **Tap a file name** to show its duration and date added and the round-arrow button to scan it again.
@@ -139,9 +139,11 @@ The originals that **Replace…** kept in `.replaced/`, with size, date and the 
 
 ## Stats
 
-At the top, a **fun fact** about your library, a different one on every visit: how long it would take to watch everything, how high a stack of DVDs or floppy disks it would fill, how much encoding the rest could free, the biggest file, the oldest title and more. Runtimes over 6 hours and bitrates over 150 Mbit/s are treated as probe glitches and left out.
+At the top, a **fun fact** about your library, a different one on every visit: how long it would take to watch everything, how high a stack of DVDs or floppy disks it would fill, how much encoding the rest could free, how long your free space lasts at the pace you add files, your biggest show, your favourite decade, the busiest day of your encoder, the biggest file, the oldest title and more. Runtimes over 6 hours and bitrates over 150 Mbit/s are treated as probe glitches and left out.
 
-Key figures (optimized share, size still to optimize, median bitrates) and charts of the distribution by codec (count and storage), bitrate, file size, resolution, library folder and status. Every chart has a table view, and hovering a bar shows its values.
+Key figures (optimized share, size still to optimize, median bitrates, free space) and charts of the distribution by codec (count and storage), bitrate, file size, resolution, library folder and status. Every chart has a table view, and hovering a bar shows its values.
+
+**Free space** (on the Files page too) adds up the disks that hold your shares and the output folder, with a line per disk when there are several. Places on the same disk count once; a disk with less than 10 % free is marked. A share that isn't reachable is left out, because its empty mount point would show the local disk instead. Docker Desktop (macOS, Windows) can't tell the size of the disks behind the folders it shares, so there the card shows what a worker encoding on the host last saw (Setup C), with its time; without such a worker it is hidden.
 
 ![The Stats page: a fun fact, key figures and charts](images/web-ui-stats.png)
 
