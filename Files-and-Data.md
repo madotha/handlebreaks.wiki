@@ -16,6 +16,7 @@ Everything Handlebreaks creates lives in the data folder: the program folder, `$
 | `handbrake-worker.json` | What the encoding worker's HandBrakeCLI supports, for the preset editor |
 | `replace/`, `replace-running/`, `replace-done/` | Replace jobs from the web UI, the jobs the worker is carrying out, and their results (`replace/` stays empty when there's nothing to do; the worker moves a job into `replace-running/` before it touches a file, so until then it can be cancelled; up to version 3.8 the results were in `replace/done/`) |
 | `cancelled.txt` | Entries removed from the run in progress (skipped by the worker, deleted when the run ends) |
+| `pause-encode.txt`, `logs/encode-pause.txt` | A request to pause the running encode (deleted to continue it), and the worker's record of the encode's pauses |
 | `stop.txt`, `paused` | A stop request for the running encode, and the pause after **Stop all**, listing the files it holds back (deleted by **Resume**, or by itself once none of them is waiting) |
 | `.handbrake-cache.json` | HandBrakeCLI's encoders and built-in presets, read again when HandBrakeCLI changes |
 | `.secret_key` | Key for the web UI's session cookies, created once. Deleting it signs out every browser |

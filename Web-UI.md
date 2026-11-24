@@ -102,6 +102,8 @@ The current encode with progress, fps and time left, and four tabs with live cou
 
 ![The Status page: the current encode and the Awaiting review tab](images/web-ui-status.png)
 
+**Pausing:** **Pause** holds the running encode, and **Continue** lets it go on exactly where it stopped, without losing any progress. The worker follows within a few seconds. While paused, the encode keeps its memory and the source file stays open, and the Mac stays awake. Replace jobs go on. The speed and time left leave out the pause. If the worker is stopped or restarted while an encode is paused (e.g. a restart of the Mac or `docker stop`), the file starts over from the beginning at the next start, like any interrupted encode. Pausing needs a worker of version 4.11 or newer; one started by an older version shows no Pause button until its run ends.
+
 **Stopping:** while a file encodes, **Stop, continue with next** ends it and goes on with the queue, and **Stop all** ends it and pauses the queue until **Resume**. The pause holds back the files that were left in the queue, and anything queued after them; the bar shows how many. If no files were left, or once you remove the held-back ones, there is no pause, and files you queue start right away. Both delete the partly encoded file; the file is offered again.
 
 ### Queue
