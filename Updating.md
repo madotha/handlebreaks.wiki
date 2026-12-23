@@ -23,6 +23,8 @@ Setup C: first update the native installation as above (`git pull`, since the Ma
 
 Releases are published as images for every version. `HANDLEBREAKS_TAG` in `.env` chooses which one: `4` (the default) follows every 4.x release, so a new major version, which may need manual steps, never arrives with `pull` alone.
 
+Between releases, the newest release's image is checked weekly and rebuilt under the same version when its Debian packages (such as FFmpeg), Python or the Python packages have updates. The changelog doesn't list these rebuilds, so run the two commands now and then even without a new release.
+
 ## Updating to version 4.0
 
 Version 4.0 adds a login to the web UI. Nothing else needs doing and your data stays; after the update the web UI asks you once to create the account:
