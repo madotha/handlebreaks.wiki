@@ -299,6 +299,7 @@ Notifications pop up in the bottom right corner of any open page (above the tab 
 - Otherwise it hides after `NOTIFY_SECONDS` (8 by default), with a bar at its bottom running down until then. The time stands still while you hover over the notifications or a panel covers them. Errors stay until you close them (`NOTIFY_ERRORS_STAY`).
 - Up to four show at once (three on phones). More wait behind **+N more** below them and move up as others go; their time only starts once they show. The button shows all of them, and then turns into **Show fewer**.
 - **Clear all notifications** at the bottom closes all of them at once, waiting ones too.
+- **Handlebreaks was updated** shows in pages that were open during an update. **Reload the page** gets the new version; × hides the note until the next update.
 - Notifications on screen stay when you switch pages or reload (in the same tab), with the time they had left.
 - Pages opened later show what happened in the last 24 hours since a page of the web UI was last open in that browser. With several tabs open, each notification appears in only one of them.
 - Your own actions (queueing, removing, deleting) aren't notified, since the page confirms them right away.
