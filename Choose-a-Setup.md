@@ -1,7 +1,7 @@
 | | A: native on macOS | B: Docker | C: Docker + native encoding |
 |---|---|---|---|
 | Runs on | macOS | macOS (Docker Desktop) | macOS (Docker Desktop) |
-| Encoding | HandBrakeCLI on the Mac, all CPU cores, Apple AAC | HandBrakeCLI 1.11 (Linux, built from HandBrake's official source) in Docker's VM, AAC via `av_aac`, limited to the CPUs Docker Desktop may use; on an M1 about a third slower than native ([measurements](Performance)) | Native, like A |
+| Encoding | HandBrakeCLI on the Mac, all CPU cores, Apple AAC | HandBrakeCLI 1.12 (Linux, built from HandBrake's official source) in Docker's VM, AAC via `av_aac`, limited to the CPUs Docker Desktop may use; on an M1 about a third slower than native ([measurements](Performance)) | Native, like A |
 | Web UI, scan | On the Mac (Python venv) | In the container | In the container |
 | Install effort | Homebrew packages, Python venv, launchd agents | Docker Desktop and two config files | Both A and B |
 

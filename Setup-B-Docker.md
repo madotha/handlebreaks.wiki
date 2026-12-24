@@ -1,4 +1,4 @@
-Everything runs in one container: web UI, scans and encoding (HandBrakeCLI 1.11 for Linux). The image is prebuilt for Intel and ARM (Apple silicon) and published with every release as `ghcr.io/madotha/handlebreaks`, so nothing needs to be built. The [Quick start](https://github.com/madotha/handlebreaks#quick-start-docker) in the README is a short version of this page.
+Everything runs in one container: web UI, scans and encoding (HandBrakeCLI 1.12 for Linux). The image is prebuilt for Intel and ARM (Apple silicon) and published with every release as `ghcr.io/madotha/handlebreaks`, so nothing needs to be built. The [Quick start](https://github.com/madotha/handlebreaks#quick-start-docker) in the README is a short version of this page.
 
 ## Requirements
 

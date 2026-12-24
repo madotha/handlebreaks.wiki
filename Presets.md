@@ -6,9 +6,9 @@ HandBrake presets are managed on the web UI's **Presets** page.
 - **Edit** every setting in a form with the tabs of the HandBrake app:
   - **Summary:** name, container, web optimized, metadata, chapters
   - **Dimensions:** crop, maximum or forced size, upscaling, anamorphic, modulus, rotation and flip, borders
-  - **Filters:** detelecine, interlace detection, deinterlace, denoise, chroma smooth, sharpen, deblock, color space, grayscale, each with preset, tune or custom parameters
+  - **Filters:** detelecine, interlace detection, deinterlace, denoise, chroma smooth, sharpen, deblock, deband, color space, grayscale, each with preset, tune or custom parameters
   - **Video:** encoder, speed, tune, profile, level, RF or bitrate with multi-pass, frame rate and mode, extra encoder options, hardware decoding, scaler
-  - **Audio:** track selection, languages, allowed passthru, fallback encoder, and any number of tracks with encoder, mixdown, sample rate, bitrate or quality, gain, DRC, compression, dither
+  - **Audio:** track selection, languages, allowed passthru, fallback encoder, and any number of tracks with encoder, mixdown, sample rate, bitrate or quality, gain, DRC, compression, dither, and audio filters (declick, noise reduction, compressor with a night mode, dialogue enhance, loudness normalization and more)
   - **Subtitles:** selection, languages, foreign audio search, closed captions, burn-in
 
   Settings the editor has no field for (e.g. from a newer HandBrake) appear under **More**. The full JSON stays available for anything else. HandBrakeCLI checks a preset before it's saved, and saving an unchanged form changes nothing.
@@ -24,9 +24,10 @@ HandBrake presets are managed on the web UI's **Presets** page.
 
 - The choices in the editor and the list of built-in presets come from the HandBrakeCLI that encodes, so they always match its version: newer HandBrake versions bring their new encoders and presets along automatically.
 - In the mixed setup ([Setup C](Setup-C-Docker-and-Native-Encoding)), the Mac's worker publishes what its HandBrakeCLI supports when it starts (`handbrake-worker.json`), and the editor uses that instead of the container's HandBrakeCLI.
+- Deband, the BM3D denoiser and the audio filters need HandBrakeCLI 1.12 or later where the encoding runs. An older one ignores them, and the editor says so. On a Mac, `brew upgrade handbrake` updates it; do that while nothing is encoding.
 - Without HandBrakeCLI (e.g. a web UI on a machine that doesn't encode), the editor offers a generic list and can't check presets.
 - `python3 encoding.py preset-check` prints the same as a report for all presets (`--worker` checks against the published worker file).
-- The Docker image's HandBrakeCLI (1.11, Linux) maps Apple's AAC encoder (`ca_aac`) to `av_aac` on its own.
+- The Docker image's HandBrakeCLI (1.12, Linux) maps Apple's AAC encoder (`ca_aac`) to `av_aac` on its own.
 
 ## Which preset a file gets
 
