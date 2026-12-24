@@ -29,7 +29,7 @@ Between releases, the newest release's image is checked weekly and rebuilt under
 
 The web UI has a new design. There is nothing to do by hand; your data and settings stay.
 
-- Reload pages that are still open from the version before.
+- Reload pages that are still open from the version before. (From 4.15.0 on, open pages say so themselves after an update.)
 - Columns you set yourself are adapted to the new lists. If a width doesn't fit any more, it goes back to automatic; drag it again.
 - [Web UI](Web-UI) describes the new pages.
 
