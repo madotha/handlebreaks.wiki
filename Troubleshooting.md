@@ -21,7 +21,10 @@
 | Docker: folders show ✗ in the settings | Paths in `.env` and Docker Desktop file sharing |
 | `A scan is already running.` | Wait for the other scan (web UI or terminal) to finish |
 | A preset setting is marked "ignored by the worker" | The encoding HandBrakeCLI is older than the HandBrake that made the preset, see [Presets](Presets#compatibility-with-handbrakecli) |
-| Plex still shows the old codec after a replace, or **Plex ✗** / "Plex not updated" | Check **Settings → Plex** (connection, matching libraries). "isn't in a Plex library": set `PLEX_PATH_MAP`, see [Plex sees other paths](Replacing-Originals#plex-sees-other-paths). "still lists the old file too": empty the trash in Plex, or turn on "Empty trash automatically after every scan". Otherwise analyze the item in Plex by hand, see [Replacing originals](Replacing-Originals#plex) |
+| **Replace…** refuses a file | The reason is next to it, and what to do about it under [Checks before replacing](Replacing-Originals#checks-before-replacing) |
+| "The worker hasn't picked up the files yet" after **Replace…**, or replaces stay at "waiting" | The worker moves the files: check that it runs (banners in the web UI, `logs/encode.log`), and in Docker that the library is mounted writable, see [Setup B, step 5](Setup-B-Docker#5-allow-replacing-optional) |
+| Status shows **no connection**, or a page says the server can't be reached | The web UI doesn't answer: is the machine awake and Docker or the web UI running? The page goes on by itself once it answers. Nothing you ticked on it is lost |
+| Plex still shows the old codec after a replace, or "Plex not updated" | Check **Settings → Plex** (connection, matching libraries). "isn't in a Plex library": set `PLEX_PATH_MAP`, see [Plex sees other paths](Replacing-Originals#plex-sees-other-paths). "still lists the old file too": empty the trash in Plex, or turn on "Empty trash automatically after every scan". Otherwise analyze the item in Plex by hand, see [Replacing originals](Replacing-Originals#plex) |
 
 Logs: `logs/encode.log` (worker), `logs/launchd.log` and `logs/webui.log` (native launchd agents), `docker compose logs -f` (Docker). See [Files and data](Files-and-Data).
 

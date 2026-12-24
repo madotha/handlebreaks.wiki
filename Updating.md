@@ -25,6 +25,14 @@ Releases are published as images for every version. `HANDLEBREAKS_TAG` in `.env`
 
 Between releases, the newest release's image is checked weekly and rebuilt under the same version when its Debian packages (such as FFmpeg), Python or the Python packages have updates. The changelog doesn't list these rebuilds, so run the two commands now and then even without a new release.
 
+## Updating to version 4.14.0
+
+The web UI has a new design. There is nothing to do by hand; your data and settings stay.
+
+- Reload pages that are still open from the version before.
+- Columns you set yourself are adapted to the new lists. If a width doesn't fit any more, it goes back to automatic; drag it again.
+- [Web UI](Web-UI) describes the new pages.
+
 ## Updating to version 4.0
 
 Version 4.0 adds a login to the web UI. Nothing else needs doing and your data stays; after the update the web UI asks you once to create the account:

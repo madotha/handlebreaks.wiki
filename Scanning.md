@@ -15,14 +15,14 @@ New files are marked as new in the list and in the Obsidian note, files whose la
 
 ## Progress
 
-While a scan of whole shares runs, the Status page's **Scan** panel, the top of the Files page and the **Scanning** pill in the header show how far it is (the pill links to the Scan panel). Scans started on the command line show there too. A scan has two main phases, each with its own percentage:
+While a scan of whole shares runs, the Status page's **Scan** panel, the top of the Files page and **Scanning** with a percentage at the top of every page show how far it is. A click on **Scanning** leads to the Scan panel. Scans started on the command line show there too. A scan has two main phases, each with its own percentage:
 
 ![The Scan panel on the Status page during a scan](images/scan-progress.png)
 
 1. **Listing files:** walking the shares and reading each file's size and date. The percentage compares against the number of files the last scan of those shares found, so a share's first scan only counts the files found so far. On a rescan of an unchanged library this is most of the time.
 2. **Reading files with ffprobe:** only new, changed and previously unreadable files (all files with **Full rescan**). Shows how many of them are read and, after a few seconds, the time left.
 
-At the end it saves the results. The Files page then offers a reload, since it still shows the data from before the scan; the Status page shows the scan's result. On phones a ring around the **Files** icon in the tab bar fills up while a scan runs. Rescanning a single file or folder (the round-arrow buttons) shows no percentage.
+At the end it saves the results. The Files page then offers a reload, since it still shows the data from before the scan; the Status page shows the scan's result. On phones a ring around the **Files** icon in the tab bar fills up while a scan runs. Scanning a single file or folder again shows no percentage.
 
 ## Speed and resuming
 
@@ -33,8 +33,8 @@ At the end it saves the results. The Files page then offers a reload, since it s
 
 ## Single shares, files and folders
 
-- Under **Settings → Shares & scans**, a new share has an **Initial scan** button, and every scanned share has a **Full rescan** button that re-reads all its files with ffprobe (e.g. after files were replaced without their size or date changing). Both only touch that share; the other shares keep their data. On the command line: `scan --share N [--force]`.
-- The round-arrow button next to every file and folder on the Files page scans just that file or folder again, re-reading it with ffprobe.
+- Under **Settings → Shares & scans**, the round arrow of a share is its **Initial scan** as long as it is new, later a **Full rescan** that re-reads all its files with ffprobe (e.g. after files were replaced without their size or date changing). Both only touch that share; the other shares keep their data. On the command line: `scan --share N [--force]`.
+- On the **Files** page, the round arrow of a file, of a folder in the list or at the top of the open folder scans just that file or folder again, re-reading it with ffprobe. On phones, tap a file's name to see it.
 - **Scan now** scans all shares and only reads new or changed files.
 
 ## Automatic rescan

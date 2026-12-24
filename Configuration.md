@@ -34,15 +34,15 @@ Write values in double quotes and use `"$HOME"` rather than `~`. A folder settin
 | Key | Meaning |
 |---|---|
 | `DATE_FORMAT` | How the web UI shows dates, always followed by the time (24 h): `YYYY-MM-DD` (default), `DD-MM-YYYY`, `MM-DD-YYYY`, `DD.MM.YYYY`, `DD/MM/YYYY` or `MM/DD/YYYY`. Settings → Appearance. The date pickers of the Files filter follow the browser's language instead. |
-| `FILES_DEFAULT_FILTERS` | Filters the Files page starts with, as a query string: `codec` (`group:good`, `group:other`, `unknown` or a codec name such as `h264`), `status` (`offer`, `queued`, `waiting`, `h265`, `bad`, `skipped`, `baseline`; may repeat) and `added` (a range from `ADDED_FILTERS`), e.g. `codec=group%3Aother&added=24h`. Empty = all files. Settings → Pages. |
+| `FILES_DEFAULT_FILTERS` | Filters the Files page starts with, as a query string: `codec` (`group:good`, `group:other`, `unknown` or a codec name such as `h264`), `status` (`offer`, `queued`, `waiting`, `h265`, `bad`, `skipped`, `baseline`; may repeat) and `added` (a range from `ADDED_FILTERS`), e.g. `codec=group%3Aother&added=24h` for "Not optimized" and the last 24 hours. Empty = all files. Settings → Pages. |
 | `ADDED_FILTERS` | The "Added" choices of the Files page: `label=range` pairs separated by `;`. A range is `<newer>-<older>`, each a number with `h`, `d`, `w`, `m` (months) or `y` (years), either side optional: `24h` = last 24 hours, `3m-1m` = 1 to 3 months ago, `-1y` = older than a year. Missing = last 24 hours, 7 days and 30 days; empty = none (the custom date range is always offered). Settings → Pages. |
 | `UI_STYLE` | Theme: `modern` (default), `retro` (inspired by Windows ME) or `millennium` (inspired by Windows XP). Retro and Millennium are light only and ignore `UI_THEME` and `UI_ACCENT`. **Use the chosen theme in this browser only** on the Appearance page overrides it for one browser. |
-| `UI_THEME` | Mode of the Modern theme: `auto` (default: follow the system), `light` or `dark`. The theme button in the header overrides it for one browser. Settings → Appearance, like the other `UI_` keys. |
+| `UI_THEME` | Mode of the Modern theme: `auto` (default, **System**), `light` or `dark`. The theme button in the sidebar (on phones below the list of settings pages) overrides it for one browser. Settings → Appearance, like the other `UI_` keys. |
 | `UI_ACCENT` | Color of buttons, links and selections: `amber` (default), `blue`, `teal`, `violet`, `pink` or `graphite`. Status and codec colors don't change. |
 | `UI_TEXT_SIZE` | `small`, `normal` (default) or `large`: text, buttons and tables scale together. |
 | `UI_DENSITY` | `comfortable` (default) or `compact`: tighter rows and controls on wider screens; phones keep their tap targets. |
 | `UI_CONTRAST` | `normal` (default) or `more`: darker secondary text and borders (lighter in dark mode). |
-| `UI_MOTION` | `system` (default: follow the system's reduce-motion setting) or `reduce`: no sliding bars, popup animations or spinners. |
+| `UI_MOTION` | `system` (default: follow the system's reduce-motion setting) or `reduce` (**Reduced**): no animations. |
 | `NOTIFY_SECONDS` | How long a [notification](Web-UI#notifications) stays before it hides itself, in seconds. `8` (default); `0` = until you close it. Settings → Notifications. |
 | `NOTIFY_ERRORS_STAY` | `1` (default): failed encodes, replaces and scans stay until you close them, whatever `NOTIFY_SECONDS` says. |
 | `NOTIFY_EVENTS` | Which notifications to show, separated by spaces: `encodes`, `runs`, `replaces`, `scans`, `shares`, `cleanup`, `api` (API tokens about to expire, changes made through the API) (default: all of them); `none` = no notifications. |
@@ -62,7 +62,7 @@ The account itself (user name, password hash) isn't in `config.env` but in `auth
 | `AUTH_OIDC_SCOPES` | `openid profile email` (default). Add `groups` to use allowed groups with Pocket ID or Authelia. |
 | `AUTH_OIDC_ALLOWED_USERS`, `AUTH_OIDC_ALLOWED_GROUPS` | Who may sign in: user names, e-mail addresses or subject IDs (`*` = everyone the provider lets in), and groups from the `groups` claim, each separated by spaces. One of both is required. |
 | `AUTH_OIDC_REDIRECT_URL` | Only behind a reverse proxy that changes the address: the full public URL of `/login/oidc/callback`. Empty = taken from the page's address. |
-| `AUTH_SESSION_DAYS` | How long **Keep me signed in** lasts after the last visit, in days. `30` (default); `0` = always only until the browser closes. |
+| `AUTH_SESSION_DAYS` | How long **Keep me signed in** lasts after you last used the web UI, in days. A tab that is only left open doesn't extend it. `30` (default); `0` = always only until the browser closes. |
 
 ### API
 
@@ -75,7 +75,7 @@ The account itself (user name, password hash) isn't in `config.env` but in `auth
 
 | Key | Meaning |
 |---|---|
-| `KEEP_ORIGINALS` | Default of **Keep the original** in the Replace dialogs: `1` (default) moves the original to `<output folder>/.replaced/`, `0` deletes it right after the replace. Each replace can still change it. |
+| `KEEP_ORIGINALS` | Default of **Keep the original** in the Replace panel: `1` (default) moves the original to `<output folder>/.replaced/`, `0` deletes it right after the replace. Each replace can still change it. |
 | `KEEP_ORIGINALS_DAYS` | After how many days the originals that **Replace…** kept in `<output folder>/.replaced/` are deleted permanently (checked hourly while the web UI runs; `python3 encoding.py purge-originals [days]` does it on demand). `0` (default) = never. Originals whose replacement is missing, can't be checked or isn't confirmed by Plex are kept. See Status → Kept originals. |
 | `RENAME_CODEC_TAGS` | Tag per codec for the name suggested by **Replace…**, as `codec=tag` pairs. Empty = `hevc=x265 av1=AV1 vvc=VVC h264=x264`. |
 | `RENAME_LANGUAGES` | `1` = set the language tag of the suggested name from the encode's audio tracks and show **Fix language tags…** on the Files page; `0` (default) = keep the original's language words. See [Replacing originals](Replacing-Originals#language-tag). |

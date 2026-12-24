@@ -12,14 +12,15 @@ HandBrake presets are managed on the web UI's **Presets** page.
   - **Subtitles:** selection, languages, foreign audio search, closed captions, burn-in
 
   Settings the editor has no field for (e.g. from a newer HandBrake) appear under **More**. The full JSON stays available for anything else. HandBrakeCLI checks a preset before it's saved, and saving an unchanged form changes nothing.
-- **Understand** every setting: the tabs are split into sections (e.g. Encoder, Quality and Frame rate under Video), and every setting has an ⓘ button that explains what it does (hover or focus it for a tooltip; click it to show the text below the field, which is also how it works on phones). Under a dropdown, the text for the chosen option explains what that choice means (encoders, speed presets, tunes, profiles, levels, filters, mixdowns, …). A dot on a tab marks unsaved changes in it.
+- **Understand** every setting: the tabs are split into sections (e.g. Encoder, Quality and Frame rate under Video), and every setting has an ⓘ button that explains what it does (hover over it, or click it to show the text below the field, which is also how it works on phones). Under a dropdown, the text for the chosen option explains what that choice means (encoders, speed presets, tunes, profiles, levels, filters, mixdowns, …).
+- **Save:** a dot marks every field and tab with changes, and the bar at the bottom says how many there are and in which tabs. **Discard** takes them back, and leaving the page with changes asks first. With the keyboard, the arrow keys go through the tabs.
 - **Export** a preset as a HandBrake file, **make it the default**, or **delete** it (not while it's the default, assigned to a share, or used by queued files).
 
 ![The preset editor on its Video tab](images/preset-editor.png)
 
 ## Compatibility with HandBrakeCLI
 
-The editor shows which HandBrakeCLI encodes (version and platform) and notes what won't work with it: settings it doesn't know (e.g. from a newer HandBrake app, marked "ignored by the worker"), values it doesn't offer, and options tied to a platform or hardware ("macOS only" for VideoToolbox and Apple AAC, "Windows only" for Media Foundation, "needs an NVIDIA GPU" …).
+**Encoding with …** at the top of the editor names the HandBrakeCLI that encodes (version and platform). It is marked **fully supported**, or opens with notes on what won't work: settings it doesn't know (e.g. from a newer HandBrake app, marked "ignored by the worker"), values it doesn't offer, and options tied to a platform or hardware ("macOS only" for VideoToolbox and Apple AAC, "Windows only" for Media Foundation, "needs an NVIDIA GPU" …).
 
 - The choices in the editor and the list of built-in presets come from the HandBrakeCLI that encodes, so they always match its version: newer HandBrake versions bring their new encoders and presets along automatically.
 - In the mixed setup ([Setup C](Setup-C-Docker-and-Native-Encoding)), the Mac's worker publishes what its HandBrakeCLI supports when it starts (`handbrake-worker.json`), and the editor uses that instead of the container's HandBrakeCLI.
@@ -29,7 +30,7 @@ The editor shows which HandBrakeCLI encodes (version and platform) and notes wha
 
 ## Which preset a file gets
 
-1. The preset chosen when queueing (Files page: **Preset** next to **Queue for encoding**; CLI: `queue … --preset <id>`),
+1. The preset chosen when queueing (Files page: the list next to **Queue for encoding**; CLI: `queue … --preset <id>`),
 2. otherwise the share's preset (`SHARE_N_PRESET`),
 3. otherwise `DEFAULT_PRESET`.
 

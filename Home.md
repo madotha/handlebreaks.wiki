@@ -1,13 +1,13 @@
 **Handlebreaks** is a Plex encoding automation: it converts movies and TV episodes in a Plex library from H.264 (and other older codecs) to H.265/HEVC with HandBrakeCLI, semi-automatically: you decide which files get encoded; the tool finds candidates, queues them, encodes them in the background, and only replaces an original when you say so (keeping it as a backup by default).
 
-![Files page: the library as a folder tree with the optimized share per folder, codec, resolution, bitrate and status per file, and files selected for queueing](https://raw.githubusercontent.com/madotha/handlebreaks/main/docs/screenshot-files.png)
+![Files page: the folder list, and a season with codec, resolution, bitrate, size and status per file; three files are ticked for queueing](https://raw.githubusercontent.com/madotha/handlebreaks/main/docs/screenshot-files.png)
 
 This wiki is the detailed documentation of Handlebreaks. The [README](https://github.com/madotha/handlebreaks#readme) has the quick start and the overview. The wiki always describes the **latest release**; see the [changelog](https://github.com/madotha/handlebreaks/blob/main/CHANGELOG.md) for what changed in which version.
 
 ## How it works
 
 1. **Scan** the library: one or more [shares](Shares) (library folders, e.g. on different NAS shares), each with a name and its own HandBrake preset. Each video is read with ffprobe (codec, resolution, duration, bitrate) and sorted; the files still worth encoding are **offered**. See [Scanning](Scanning).
-2. **Choose** which files to encode: tick them on the web UI's Files page, or pass their numbers to `encoding.py queue`. Either way a batch file is written into `queue/`.
+2. **Choose** which files to encode: tick them (or whole folders) on the web UI's Files page, or pass their numbers to `encoding.py queue`. Either way a batch file is written into `queue/`.
 3. **Encode**: a worker picks up the batch and runs HandBrakeCLI with the preset chosen when queueing, or else the share's preset, or else the default preset (see [Presets](Presets)). It writes to `<output>/.inprogress/` first and moves the file to the output folder only when the encode succeeded.
 4. **Review** the finished files in the output folder. Until you act, they show as "awaiting review". **Replace…** in the web UI moves an encode into the library in place of its original (keeping or deleting the original) and refreshes Plex; see [Replacing originals](Replacing-Originals).
 
